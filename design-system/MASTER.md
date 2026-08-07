@@ -26,44 +26,42 @@ gewerbliche Auftraggeber mit Anspruch an Gestaltung und Ausführungsqualität.
 
 ## 3. Farbsystem (Design Tokens)
 
-Basis: warmes Weiß, Grafit, Stein. Pigment nur als gezielter Akzent.
+Basis: kühles Stein-/Kalkweiß, Grafit, Stein. Waldgrün als alleiniger starker
+Akzent, Messing als seltener, gedeckter Zweitakzent.
+
+**Revisionshinweis (Kundenfeedback):** Die ursprüngliche Fassung dieses
+Systems nutzte warmes Creme (`#f3f0e8`/`#fbfaf6`) kombiniert mit einem
+Terracotta-Rot (`#9e3f32`) als Leitakzent. Der Betreiber empfand diese
+Kombination als generischen „KI-/Claude-Look" (das Rot liegt nah am
+Anthropic-Markenorange, das warme Creme ist die inzwischen sehr verbreitete
+„Editorial-AI"-Hintergrundfarbe). Die Palette wurde daraufhin bewusst
+verschoben: kühlere, gedecktere Neutrale + ein selbstbewusstes, unverwechselbares
+Waldgrün statt Rot/Orange. Kontraste erneut gegen 4.5:1 (Light Mode, gemäß
+UI/UX-Pro-Max-Skill-Grundsatz) geprüft.
 
 ```css
---color-canvas: #f3f0e8;       /* Seitenhintergrund, warm */
---color-paper: #fbfaf6;        /* Kartenflächen, helles Sekundärfeld */
+--color-canvas: #ecece6;         /* Seitenhintergrund, kühles Steinweiß */
+--color-paper: #f8f8f4;          /* Kartenflächen, helles Sekundärfeld */
 --color-white: #ffffff;
 
---color-ink: #151515;          /* Haupttext, Headlines */
---color-ink-soft: #34332f;     /* Fließtext */
+--color-ink: #15171a;            /* Haupttext, Headlines */
+--color-ink-soft: #33352f;       /* Fließtext */
 
---color-stone: #d6d0c3;        /* Linien, Borders */
---color-stone-light: #e9e5dc;  /* Flächen, Trenner */
---color-muted: #5c584f;        /* Sekundärtext, Meta — auf 4.5:1 gg. canvas/paper geprüft (WCAG AA) */
+--color-stone: #d1d4cb;          /* Linien, Borders */
+--color-stone-light: #e3e5de;    /* Flächen, Trenner */
+--color-muted: #5b5c53;          /* Sekundärtext, Meta — ≥4.5:1 gg. canvas/paper (WCAG AA) */
 
---color-pigment: #9e3f32;        /* CTA, Akzent, aktive Zustände */
---color-pigment-dark: #773027;   /* Hover/Pressed */
+--color-pigment: #1f4d3a;        /* CTA, Akzent, aktive Zustände — gedecktes Waldgrün */
+--color-pigment-dark: #163828;   /* Hover/Pressed */
 
---color-mineral-green: #66705f;  /* seltener zweiter Akzent (z. B. Badges) */
+--color-brass: #a9803f;          /* dekorativer Zweitakzent (Illustration, Flächen) */
+--color-brass-dark: #7a5c28;     /* Text-/Rahmenvariante von brass — ≥4.5:1 */
 ```
 
-Regel: **Maximal ein starker Akzentton pro Sichtfenster.** Pigment wird nicht
+Regel: **Maximal ein starker Akzentton pro Sichtfenster.** Grün wird nicht
 großflächig als Hintergrund verwendet (Ausnahme: Farbwelten-Sektion, dort per
-Definition gewollt).
-
-### Farbwelten-Palette (nur im Signature-Bereich „Farbwelten“)
-
-```css
---sw-kalk: #f2ede0;
---sw-kalk-ink: #2c2a24;
---sw-salbei: #7c8a6f;
---sw-salbei-ink: #23281f;
---sw-terracotta: #b6603f;
---sw-terracotta-ink: #2a1712;
---sw-ultramarin: #2c4270;
---sw-ultramarin-ink: #f2f0e8;
---sw-ocker: #c69a3d;
---sw-ocker-ink: #2a2210;
-```
+Definition gewollt — dort gelten die Wohnzimmer-/Pigmentfarben aus
+`src/data/color-worlds.ts`, nicht die Markenfarben oben).
 
 ## 4. Typografie
 
@@ -142,7 +140,13 @@ Bildplatzhalter (`ArtisticPlaceholder`, siehe `src/components/ui`): großzügige
 Farbflächen aus der Projektpalette, feine Rauschtextur (SVG-Noise), dünne
 Deckkraft-Linien und ein kleines, zurückhaltendes Label. Diese Flächen sind
 bewusst wie Materialproben/Farbfächer gestaltet — passend zum Handwerk — und
-klar als Platzhalter erkennbar, bis echte Projektfotografie vorliegt.
+klar als Platzhalter erkennbar, bis echte Projektfotografie vorliegt. Nach dem
+Kundenfeedback wurden reine Bildergalerie-Abschnitte (Referenzprojekte,
+Handwerk/Detail, Einzugsgebiet) entfernt statt sie mit weiteren Platzhaltern zu
+füllen — verbleibende Platzhalter (`ArtisticPlaceholder`) tragen jeweils
+eigenständigen funktionalen/erzählerischen Zweck (Hero, Leistungen, Über uns,
+Vorher/Nachher). Die Farbwelten-Sektion nutzt statt eines Platzhalterbilds eine
+eigens gezeichnete SVG-Illustration (`RoomPreview`).
 
 ## 11. CTA-System
 
@@ -152,8 +156,9 @@ klar als Platzhalter erkennbar, bis echte Projektfotografie vorliegt.
 
 ## 12. Conversion-Punkte
 
-Header-CTA, Hero-CTA, Leistungen → Anfrage, Projekte → Anfrage, Farbwelten →
-Beratung, Ablauf → Anfrage, Schluss-CTA-Formular, mobile Bottom-Bar.
+Header-CTA, Hero-CTA, Leistungen → Anfrage, Ablauf → Anfrage, Schluss-
+CTA-Formular (öffnet WhatsApp mit vorausgefüllter Nachricht — siehe
+`src/components/sections/contact-form.tsx`), mobile Bottom-Bar.
 
 ## 13. Mobile Nutzerführung
 
@@ -166,10 +171,14 @@ Beratung, Ablauf → Anfrage, Schluss-CTA-Formular, mobile Bottom-Bar.
 
 1. Hero Paint-Mask Reveal (Ladesequenz, Bildfreilegung wie Farbauftrag).
 2. Große editoriale Statement-Section (Trust/Intro).
-3. Interaktive Farbwelten (Pigmentwahl verändert Fläche, Typografie, Bild).
-4. Vorher/Nachher-Vergleich (Pointer, Touch, Tastatur).
+3. Interaktive Farbwelten mit illustriertem Beispielwohnzimmer
+   (`RoomPreview`): Wand- und Möbelfarbe animieren live und weich beim
+   Klick auf ein Pigment — kein Bildwechsel/Crossfade, sondern derselbe Raum
+   in neuer Farbe.
+4. Vorher/Nachher-Vergleich als alleiniger Referenzpunkt der Seite (Pointer,
+   Touch, Tastatur) — bewusst ohne zusätzliche Projektbild-Galerie, um den
+   Abschnitt nicht mit Platzhalterbildern zu verwässern.
 5. Sticky Ablauf-Storytelling (Desktop).
-6. Projektbilder mit alternierenden, versetzten Layoutwechseln.
 
 ## 15. Nicht verwenden
 

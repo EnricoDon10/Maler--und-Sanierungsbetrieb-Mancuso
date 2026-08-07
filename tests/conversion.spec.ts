@@ -14,22 +14,23 @@ test.describe("Conversion-Elemente", () => {
     await expect(telLink).toHaveAttribute("href", /^tel:/);
   });
 
-  test("WhatsApp-Link erscheint nur, wenn konfiguriert", async ({ page }) => {
+  test("Kein WhatsApp-Link sichtbar, bevor das Formular abgesendet wurde", async ({ page }) => {
     await page.goto("/");
-    const whatsappLinks = page.locator('a[href*="wa.me"], a[href^="https://api.whatsapp.com"]');
-    // In der Basiskonfiguration ist keine WhatsApp-Nummer hinterlegt (siehe src/config/site.ts).
+    const whatsappLinks = page.locator('a[href*="wa.me"]');
+    // Die WhatsApp-Testnummer ist bewusst nur hinter dem Kontaktformular hinterlegt
+    // (siehe src/components/sections/contact-form.tsx), nicht in Header/Footer/Bottom-Bar.
     await expect(whatsappLinks).toHaveCount(0);
   });
 
   test("Kontaktformular validiert Pflichtfelder", async ({ page }) => {
     await page.goto("/#kontakt");
     const form = page.locator("form");
-    await form.getByRole("button", { name: "Anfrage senden" }).click();
+    await form.getByRole("button", { name: "Anfrage per WhatsApp senden" }).click();
     await expect(form.getByText("Bitte geben Sie Ihren Namen an.")).toBeVisible();
     await expect(form.getByText("Bitte geben Sie eine gültige E-Mail-Adresse an.")).toBeVisible();
   });
 
-  test("Kontaktformular zeigt nach gültiger Eingabe eine Rückmeldung", async ({ page }) => {
+  test("Kontaktformular öffnet WhatsApp mit vorausgefüllter Nachricht", async ({ page, context }) => {
     await page.goto("/#kontakt");
     const form = page.locator("form");
     const nameInput = form.locator('input[autocomplete="name"]');
@@ -50,7 +51,23 @@ test.describe("Conversion-Elemente", () => {
       await messageInput.fill("Ich interessiere mich für einen Innenanstrich in meiner Wohnung.");
     }
 
-    await form.getByRole("button", { name: "Anfrage senden" }).click();
-    await expect(page.getByText("Versand noch nicht angebunden")).toBeVisible({ timeout: 10_000 });
+    const [popup] = await Promise.all([
+      context.waitForEvent("page", { timeout: 10_000 }),
+      form.getByRole("button", { name: "Anfrage per WhatsApp senden" }).click(),
+    ]);
+
+    // wa.me leitet automatisch auf api.whatsapp.com weiter — beide Enden der
+    // Weiterleitung tragen dieselbe Telefonnummer und denselben Nachrichtentext.
+    // `+` steht im Query-String für ein Leerzeichen und wird von decodeURIComponent
+    // nicht automatisch ersetzt.
+    const decodedUrl = decodeURIComponent(popup.url().replace(/\+/g, " "));
+    expect(decodedUrl).toContain("4915168488353");
+    expect(decodedUrl).toContain("Max Mustermann");
+
+    await expect(page.getByText("WhatsApp öffnet sich in einem neuen Tab.")).toBeVisible();
+    await expect(page.getByRole("link", { name: /WhatsApp öffnen/ })).toHaveAttribute(
+      "href",
+      /wa\.me\/4915168488353/,
+    );
   });
 });

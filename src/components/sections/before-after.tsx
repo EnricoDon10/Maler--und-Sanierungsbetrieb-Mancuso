@@ -54,13 +54,13 @@ export function BeforeAfter() {
   }
 
   return (
-    <section className="bg-canvas py-24 sm:py-32">
+    <section id="projekte" className="bg-canvas py-24 sm:py-32">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="Vorher / Nachher"
+            eyebrow="Referenzen"
             title="Der Unterschied ist sichtbar"
-            description="Bewegen Sie den Regler per Maus, Finger oder Pfeiltasten, um die Veränderung direkt zu vergleichen."
+            description="Bewegen Sie den Regler per Maus, Finger oder Pfeiltasten, um eine typische Veränderung direkt zu vergleichen."
           />
           <DemoBadge>Beispielvergleich</DemoBadge>
         </div>

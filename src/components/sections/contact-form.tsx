@@ -1,28 +1,30 @@
 "use client";
 
-import { CheckCircle2, Loader2, Mail, Phone } from "lucide-react";
+import { CheckCircle2, Loader2, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { services } from "@/data/services";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 
 /**
- * WICHTIG — Transport noch nicht angebunden:
- * Dieses Formular ist vollständig client-seitig validiert und bedienbar
- * (Pflichtfelder, E-Mail-Format, Honeypot, Lade-/Erfolg-/Fehlerzustand).
- * Da der statische IONOS-Export ohne Node-Server läuft, existiert aktuell
- * KEIN echter Versandweg. Es wird bewusst KEINE erfolgreiche Übermittlung
- * vorgetäuscht. Stattdessen zeigt der Erfolgspfad transparent, dass der
- * Online-Versand noch angebunden werden muss, und bietet Telefon/E-Mail als
- * funktionierende Alternative an.
+ * Transport: WhatsApp-Deep-Link (auf ausdrücklichen Wunsch des Betreibers).
  *
- * Anbindungsoptionen (siehe auch README.md):
- * 1) IONOS-kompatibles PHP-Mailscript unter /public/contact.php, das dieses
- *    Formular per fetch() als POST anspricht (CONTACT_ENDPOINT unten setzen).
- * 2) Ein externer Formular-Dienst (z. B. Formspree), dessen Endpoint-URL
- *    unten eingetragen wird.
+ * Der statische IONOS-Export läuft ohne Node-Server, daher gibt es keinen
+ * klassischen Formular-Versand per E-Mail/Backend. Stattdessen öffnet ein
+ * gültig ausgefülltes Formular WhatsApp mit einer vorausgefüllten Nachricht
+ * an die unten hinterlegte Nummer — die Nachricht wird erst übertragen, wenn
+ * der/die Nutzer:in sie in WhatsApp selbst absendet (siehe Datenschutz­-
+ * erklärung, Abschnitt „Kontaktformular & WhatsApp").
+ *
+ * WICHTIG: `WHATSAPP_NUMBER` ist aktuell eine vom Betreiber ausdrücklich als
+ * TESTNUMMER genannte Nummer (015168488353 → 4915168488353). Vor dem
+ * Livegang muss sie durch die echte Geschäfts-WhatsApp-Nummer ersetzt (oder
+ * durch eine WhatsApp-Business-API-Anbindung ersetzt) werden. Bewusst nur
+ * hier lokal hinterlegt, nicht in `siteConfig.whatsappNumber` — dadurch
+ * bleibt der Rest der Website (Header, Footer, Bottom-Bar) frei von
+ * WhatsApp-Kontaktwegen, wie vom Betreiber gewünscht.
  */
-const CONTACT_ENDPOINT = "";
+const WHATSAPP_NUMBER = "4915168488353";
 
 type FormState = {
   name: string;
@@ -45,14 +47,31 @@ const initialState: FormState = {
 };
 
 type Errors = Partial<Record<keyof FormState, string>>;
-type Status = "idle" | "submitting" | "not-connected" | "sent" | "error";
+type Status = "idle" | "submitting" | "sent";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function buildWhatsAppUrl(values: FormState): string {
+  const lines = [
+    `Neue Anfrage über die Website (${siteConfig.companyName}):`,
+    "",
+    `Name: ${values.name}`,
+    values.phone.trim() ? `Telefon: ${values.phone}` : null,
+    `E-Mail: ${values.email}`,
+    `Leistung: ${values.service}`,
+    "",
+    "Nachricht:",
+    values.message,
+  ].filter((line): line is string => line !== null);
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export function ContactForm() {
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   function validate(): Errors {
     const next: Errors = {};
@@ -63,7 +82,7 @@ export function ContactForm() {
     return next;
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (values.company.trim().length > 0) {
@@ -76,49 +95,38 @@ export function ContactForm() {
     if (Object.keys(nextErrors).length > 0) return;
 
     setStatus("submitting");
+    const url = buildWhatsAppUrl(values);
 
-    if (!CONTACT_ENDPOINT) {
-      // Kein Backend angebunden — siehe Hinweis oben. Bewusst kein Fake-Erfolg.
-      window.setTimeout(() => setStatus("not-connected"), 400);
-      return;
-    }
-
-    try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-      if (!response.ok) throw new Error("Versand fehlgeschlagen");
+    // Kurze bewusste Verzögerung, damit der Ladezustand sichtbar bleibt, bevor
+    // sich der neue Tab öffnet.
+    window.setTimeout(() => {
+      // Öffnet WhatsApp in einem neuen Tab. Falls ein Popup-Blocker eingreift,
+      // übernimmt der „WhatsApp öffnen"-Button in der Erfolgsansicht unten.
+      window.open(url, "_blank", "noopener,noreferrer");
+      setWhatsappUrl(url);
       setStatus("sent");
       setValues(initialState);
-    } catch {
-      setStatus("error");
-    }
+    }, 350);
   }
 
-  if (status === "sent" || status === "not-connected") {
+  if (status === "sent") {
     return (
       <div className="border border-stone bg-paper p-8 sm:p-10">
         <CheckCircle2 className="size-8 text-pigment" aria-hidden />
-        <p className="mt-4 font-editorial text-2xl text-ink">
-          {status === "sent" ? "Anfrage gesendet." : "Formular geprüft — Versand noch nicht angebunden."}
-        </p>
+        <p className="mt-4 font-editorial text-2xl text-ink">WhatsApp öffnet sich in einem neuen Tab.</p>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-          {status === "sent"
-            ? "Vielen Dank für Ihre Nachricht. Wir melden uns zeitnah bei Ihnen zurück."
-            : "Ihre Eingaben sind vollständig und gültig. Der Online-Versand dieser Website ist technisch noch nicht angebunden — kontaktieren Sie uns bis dahin gerne direkt:"}
+          Ihre Angaben wurden als Nachricht vorausgefüllt. Bitte prüfen Sie den Text in WhatsApp und
+          senden Sie ihn dort ab — erst dann erreicht uns Ihre Anfrage. Hat sich kein Fenster geöffnet
+          (z. B. durch einen Popup-Blocker), nutzen Sie den Button unten.
         </p>
-        {status === "not-connected" ? (
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button href={siteConfig.phoneHref} variant="secondary">
-              <Phone className="size-4" aria-hidden /> {siteConfig.phone}
-            </Button>
-            <Button href={`mailto:${siteConfig.email}`} variant="outline">
-              <Mail className="size-4" aria-hidden /> {siteConfig.email}
-            </Button>
-          </div>
-        ) : null}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Button href={whatsappUrl} target="_blank" rel="noreferrer" withArrow>
+            <MessageCircle className="size-4" aria-hidden /> WhatsApp öffnen
+          </Button>
+          <Button href={siteConfig.phoneHref} variant="outline">
+            <Phone className="size-4" aria-hidden /> {siteConfig.phone}
+          </Button>
+        </div>
         <button
           type="button"
           onClick={() => setStatus("idle")}
@@ -227,10 +235,10 @@ export function ContactForm() {
       <Button type="submit" disabled={status === "submitting"} withArrow className="mt-8 w-full sm:w-auto">
         {status === "submitting" ? (
           <>
-            <Loader2 className="size-4 animate-spin" aria-hidden /> Wird geprüft …
+            <Loader2 className="size-4 animate-spin" aria-hidden /> Wird vorbereitet …
           </>
         ) : (
-          "Anfrage senden"
+          "Anfrage per WhatsApp senden"
         )}
       </Button>
     </form>

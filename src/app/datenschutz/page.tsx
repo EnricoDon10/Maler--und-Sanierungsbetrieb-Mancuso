@@ -25,6 +25,8 @@ export default function DatenschutzPage() {
               <br />
               {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}
               <br />
+              Telefon: {siteConfig.phone}
+              <br />
               E-Mail: {siteConfig.email}
             </p>
           </section>
@@ -40,29 +42,51 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">3. Keine Analyse- oder Trackingdienste</h2>
+            <h2 className="mb-3 font-editorial text-xl text-ink">3. Google Maps (Kartendarstellung)</h2>
             <p>
-              Diese Website bindet standardmäßig keine Analyse- oder Trackingdienste (z. B. Google
-              Analytics, Meta Pixel, Hotjar) und keine externen Karten-Einbettungen ein. Es werden keine
-              Cookies zu Marketing- oder Analysezwecken gesetzt.
+              Im Bereich „Kontakt&quot; binden wir einen Kartenausschnitt von Google Maps ein, um unseren
+              Standort anzuzeigen. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street,
+              Dublin 4, Irland. Beim Aufruf der Kontaktsektion wird Ihre IP-Adresse an Google übertragen;
+              Google kann diese Daten auch außerhalb der EU/des EWR (u. a. in den USA) verarbeiten.
+              Rechtsgrundlage ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO) an einer
+              anschaulichen, leicht auffindbaren Standortdarstellung. Weitere Informationen: Google-
+              Datenschutzerklärung unter{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                className="underline underline-offset-4"
+                target="_blank"
+                rel="noreferrer"
+              >
+                policies.google.com/privacy
+              </a>
+              .
             </p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">4. Kontaktformular</h2>
+            <h2 className="mb-3 font-editorial text-xl text-ink">4. Kontaktformular &amp; WhatsApp</h2>
             <p>
               Das Kontaktformular verarbeitet Ihre Eingaben (Name, Telefon optional, E-Mail-Adresse,
-              gewählte Leistung, Nachricht) ausschließlich lokal im Browser zur Eingabeprüfung.
-              Solange der Online-Versand technisch nicht angebunden ist, werden diese Daten{" "}
-              <strong>nicht</strong> an einen Server übertragen oder gespeichert. Sobald ein echter
-              Versandweg eingerichtet ist, wird dieser Abschnitt entsprechend aktualisiert und beschreibt
-              dann Zweck, Rechtsgrundlage (Art. 6 Abs. 1 lit. b DSGVO, Vertragsanbahnung) und
-              Speicherdauer der Verarbeitung.
+              gewählte Leistung, Nachricht) zunächst ausschließlich lokal im Browser zur Eingabeprüfung.
+              Beim Absenden öffnet die Website WhatsApp mit einer vorausgefüllten Nachricht an unsere
+              Geschäftsnummer — es werden dabei noch keine Daten automatisch an uns oder an WhatsApp
+              übertragen. Erst wenn Sie die Nachricht in WhatsApp selbst absenden, wird sie über den
+              Dienst der WhatsApp Ireland Limited an uns übermittelt; ab diesem Zeitpunkt gilt die
+              Datenschutzerklärung von WhatsApp/Meta. Rechtsgrundlage der Verarbeitung durch uns ist
+              Art. 6 Abs. 1 lit. b DSGVO (Bearbeitung Ihrer Anfrage).
             </p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">5. Ihre Rechte</h2>
+            <h2 className="mb-3 font-editorial text-xl text-ink">5. Keine Analyse- oder Trackingdienste</h2>
+            <p>
+              Diese Website bindet keine Analyse- oder Trackingdienste zu Marketingzwecken ein (z. B.
+              Google Analytics, Meta Pixel, Hotjar) und setzt keine entsprechenden Cookies.
+            </p>
+          </section>
+
+          <section>
+            <h2 className="mb-3 font-editorial text-xl text-ink">6. Ihre Rechte</h2>
             <p>
               Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung
               Ihrer personenbezogenen Daten sowie ein Recht auf Datenübertragbarkeit und Widerspruch.
@@ -72,10 +96,10 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">6. Änderung dieser Datenschutzerklärung</h2>
+            <h2 className="mb-3 font-editorial text-xl text-ink">7. Änderung dieser Datenschutzerklärung</h2>
             <p>
               Diese Datenschutzerklärung wird angepasst, sobald sich der Funktionsumfang der Website
-              ändert (z. B. Anbindung des Kontaktformular-Versands, Einbindung weiterer Dienste).
+              ändert (z. B. Anbindung eines zusätzlichen Formular-Versands, Einbindung weiterer Dienste).
             </p>
           </section>
         </div>

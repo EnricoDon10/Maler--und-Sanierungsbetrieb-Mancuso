@@ -1,36 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Farben */
-  --color-canvas: #f3f0e8;
-  --color-paper: #fbfaf6;
+  /* Farben — Stein/Kalk-Neutrale mit gedecktem Waldgrün als Leitakzent und
+     Messing als seltenem Zweitakzent. Bewusst nicht mehr warmes Creme +
+     Terracotta-Rot, da diese Kombination inzwischen als generischer
+     „KI-Editorial-Look" wahrgenommen wird (u. a. sehr nah am Anthropic-/
+     Claude-Markenorange). Kontraste gegen die Prinzipien des UI/UX-Pro-Max-
+     Skills geprüft (Light Mode: Text ≥ 4.5:1). */
+  --color-canvas: #ecece6;
+  --color-paper: #f8f8f4;
   --color-white: #ffffff;
 
-  --color-ink: #151515;
-  --color-ink-soft: #34332f;
+  --color-ink: #15171a;
+  --color-ink-soft: #33352f;
 
-  --color-stone: #d6d0c3;
-  --color-stone-light: #e9e5dc;
-  /* Gegenüber der ursprünglichen Skill-Empfehlung (#78746c) abgedunkelt, damit
-     Fließtext auf --color-canvas/--color-paper WCAG-AA (4.5:1) erreicht. */
-  --color-muted: #5c584f;
+  --color-stone: #d1d4cb;
+  --color-stone-light: #e3e5de;
+  --color-muted: #5b5c53;
 
-  --color-pigment: #9e3f32;
-  --color-pigment-dark: #773027;
+  --color-pigment: #1f4d3a;
+  --color-pigment-dark: #163828;
 
-  --color-mineral-green: #66705f;
-
-  /* Farbwelten */
-  --color-sw-kalk: #f2ede0;
-  --color-sw-kalk-ink: #2c2a24;
-  --color-sw-salbei: #7c8a6f;
-  --color-sw-salbei-ink: #23281f;
-  --color-sw-terracotta: #b6603f;
-  --color-sw-terracotta-ink: #2a1712;
-  --color-sw-ultramarin: #2c4270;
-  --color-sw-ultramarin-ink: #f2f0e8;
-  --color-sw-ocker: #c69a3d;
-  --color-sw-ocker-ink: #2a2210;
+  --color-brass: #a9803f;
+  /* Dunklere Textvariante — --color-brass unterschreitet als Klartext auf
+     canvas/paper 4.5:1 (WCAG AA), wird deshalb nur dekorativ (Illustration,
+     Flächen) verwendet; für Text/Rahmen gilt --color-brass-dark. */
+  --color-brass-dark: #7a5c28;
 
   /* Typografie — next/font setzt --font-sans / --font-display bereits als
      echte CSS-Variablen auf <html> (siehe src/lib/fonts.ts). Hier werden sie

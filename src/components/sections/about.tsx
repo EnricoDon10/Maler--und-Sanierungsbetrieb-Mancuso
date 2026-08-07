@@ -15,7 +15,7 @@ export function About() {
                 tone="ocker"
                 seed={15}
                 label="Team bei der Arbeit"
-                className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-[4/5]"
+                className="aspect-[3/2] w-full"
               />
             </MaskReveal>
           </div>

@@ -4,6 +4,30 @@ import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "./contact-form";
 
+/**
+ * Google-Maps-Kartenausschnitt zur Adresse. Bindet beim Laden der Seite eine
+ * Google-Ressource ein (IP-Adresse wird an Google übertragen) — siehe dazu
+ * den entsprechenden Abschnitt in der Datenschutzerklärung sowie
+ * LEGAL_NOTES.md. Auf Wunsch des Betreibers bewusst direkt eingebettet statt
+ * über eine zusätzliche Klick-zum-Laden-Bestätigung.
+ */
+function MapEmbed() {
+  const fullAddress = `${siteConfig.companyName}, ${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`;
+  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&z=15&output=embed`;
+
+  return (
+    <div className="mt-6 overflow-hidden border border-white/15">
+      <iframe
+        src={mapSrc}
+        title={`Standort von ${siteConfig.companyName} auf Google Maps`}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="h-64 w-full border-0 grayscale-[0.2] sm:h-72"
+      />
+    </div>
+  );
+}
+
 export function Contact() {
   return (
     <section id="kontakt" className="bg-ink py-24 text-paper sm:py-32">
@@ -43,6 +67,8 @@ export function Contact() {
                   {siteConfig.address.street}, {siteConfig.address.postalCode} {siteConfig.address.city}
                 </li>
               </ul>
+
+              <MapEmbed />
             </Reveal>
           </div>
 

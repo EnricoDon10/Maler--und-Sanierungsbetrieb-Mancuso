@@ -4,8 +4,7 @@ import { AnimatePresence, motion, useReducedMotion as useMotionReducedMotion } f
 import { useState } from "react";
 import { colorWorlds } from "@/data/color-worlds";
 import { Container } from "@/components/ui/container";
-import { ArtisticPlaceholder, type PlaceholderTone } from "@/components/ui/artistic-placeholder";
-import { cn } from "@/lib/utils";
+import { RoomPreview } from "./room-preview";
 
 export function ColorWorlds() {
   const [activeId, setActiveId] = useState(colorWorlds[0]!.id);
@@ -97,23 +96,7 @@ export function ColorWorlds() {
           </div>
 
           <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <ArtisticPlaceholder
-                  tone={active.id as PlaceholderTone}
-                  seed={active.index}
-                  label={`Interieur in ${active.name}`}
-                  className={cn("aspect-[4/5] w-full sm:aspect-[16/11]")}
-                  grain={false}
-                />
-              </motion.div>
-            </AnimatePresence>
+            <RoomPreview world={active} className="aspect-[4/5] w-full sm:aspect-[16/11]" />
           </div>
         </div>
       </Container>

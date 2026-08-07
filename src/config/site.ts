@@ -11,45 +11,32 @@
  * Komponente darf Kontakt-/Firmendaten hart codieren.
  */
 
-export type ServiceAreaCity = {
-  name: string;
-  highlight?: boolean;
-};
-
 export const siteConfig = {
   // Produktions-Domain — vor Livegang setzen (wird für sitemap.xml/robots.txt/OG-Tags benötigt).
   siteUrl: "{{PRODUKTIONS_DOMAIN}}",
 
-  companyName: "Malerbetrieb Mancuso",
+  // Reale, vom Betreiber im Chat bestätigte Angaben (07.08.2026).
+  companyName: "Maler- und Sanierungsbetrieb Mancuso GmbH",
   shortName: "Mancuso",
-  claim: "Maler- & Lackierermeisterbetrieb",
-  legalForm: "{{RECHTSFORM}}",
+  claim: "Maler- & Sanierungsbetrieb",
+  legalForm: "", // bereits Teil von companyName ("GmbH") — hier bewusst leer
 
-  // Kontakt — Platzhalter, vor Livegang zwingend ersetzen.
-  phone: "{{TELEFON}}",
-  phoneHref: "tel:{{TELEFON_HREF}}",
+  phone: "0209 98892924",
+  phoneHref: "tel:+4920998892924",
 
-  whatsappNumber: "", // leer = WhatsApp-Kontaktweg wird nicht angezeigt
+  whatsappNumber: "", // leer = kein WhatsApp-Kontaktweg im Header/Footer/Bottom-Bar
   whatsappHref: "",
 
   email: "{{EMAIL}}",
 
   address: {
-    street: "{{STRASSE_HAUSNUMMER}}",
-    postalCode: "{{PLZ}}",
-    city: "{{ORT}}",
+    street: "Schmalhorststraße 46",
+    postalCode: "45899",
+    city: "Gelsenkirchen",
     country: "Deutschland",
   },
 
-  serviceArea: "{{REGION}}",
-  serviceAreaCities: [
-    { name: "{{ORT}}", highlight: true },
-    { name: "{{ORT_2}}" },
-    { name: "{{ORT_3}}" },
-    { name: "{{ORT_4}}" },
-    { name: "{{ORT_5}}" },
-    { name: "{{ORT_6}}" },
-  ] satisfies ServiceAreaCity[],
+  serviceArea: "Gelsenkirchen und Umgebung",
 
   // Kennzahlen — nur anzeigen, wenn real belegt. Platzhalter bewusst leer
   // gelassen statt erfunden.

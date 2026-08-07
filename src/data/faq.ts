@@ -1,4 +1,5 @@
 import type { AccordionEntry } from "@/components/ui/accordion";
+import { siteConfig } from "@/config/site";
 
 export const faqItems: AccordionEntry[] = [
   {
@@ -33,8 +34,7 @@ export const faqItems: AccordionEntry[] = [
   },
   {
     question: "Welche Regionen werden bedient?",
-    answer:
-      'Unser Einzugsgebiet finden Sie im Bereich „Einzugsgebiet" auf dieser Seite. Bei Fragen zu Ihrem konkreten Standort sprechen Sie uns gerne direkt an.',
+    answer: `Wir sind für Sie in ${siteConfig.serviceArea} tätig. Bei Fragen zu Ihrem konkreten Standort sprechen Sie uns gerne direkt telefonisch oder über das Kontaktformular an.`,
   },
   {
     question: "Wie erfolgt die Terminplanung bei größeren Projekten?",

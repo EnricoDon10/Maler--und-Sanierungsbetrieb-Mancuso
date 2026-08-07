@@ -62,7 +62,7 @@ src/
 │   ├── ui/                Wiederverwendbare UI-Bausteine
 │   └── motion/            Reveal-/Mask-/Magnetic-Motion-Wrapper
 ├── config/site.ts        Zentrale Firmenkonfiguration (siehe unten)
-├── data/                  Statische Inhalte (Leistungen, Projekte, FAQ, …)
+├── data/                  Statische Inhalte (Leistungen, Farbwelten, FAQ, …)
 ├── hooks/                 Reduced-Motion, Scroll-State, Active-Section, …
 ├── lib/                   Utilities, Fonts, strukturierte Daten
 └── styles/globals.css     Tailwind-Theme-Tokens, Basis-Styles
@@ -78,10 +78,19 @@ Kommentare in der Datei sowie [`LEGAL_NOTES.md`](LEGAL_NOTES.md).
 ## Kontaktformular
 
 Das Formular ist vollständig client-seitig validiert (Pflichtfelder,
-E-Mail-Format, Honeypot, Lade-/Erfolgs-/Fehlerzustand), besitzt aber noch
-**keinen angebundenen Versandweg** — der statische Export läuft ohne
-Node-Server. Details und Anbindungsoptionen stehen im Kopfkommentar von
+E-Mail-Format, Honeypot, Lade-/Erfolgs-/Fehlerzustand). Der statische Export
+läuft ohne Node-Server — als Transport öffnet ein gültig ausgefülltes
+Formular **WhatsApp mit vorausgefüllter Nachricht** in einem neuen Tab. Die
+aktuell hinterlegte Nummer ist eine vom Betreiber genannte **Testnummer** und
+muss vor Livegang ersetzt werden. Details stehen im Kopfkommentar von
 [`src/components/sections/contact-form.tsx`](src/components/sections/contact-form.tsx).
+
+## Kontaktbereich: Google Maps
+
+Der Kontaktbereich bindet einen Google-Maps-Kartenausschnitt zur Adresse ein
+(`src/components/sections/contact.tsx` → `MapEmbed`). Das entsprechende
+Datenschutz-Kapitel in [`src/app/datenschutz/page.tsx`](src/app/datenschutz/page.tsx)
+ist bereits angepasst.
 
 ## Deployment
 
@@ -91,4 +100,6 @@ Siehe [`DEPLOY_IONOS.md`](DEPLOY_IONOS.md).
 
 Da keine lizenzierten Projektfotos vorliegen, verwendet die Website
 generative Bildplatzhalter (`src/components/ui/artistic-placeholder.tsx`)
-anstelle von Fotografie — siehe `design-system/MASTER.md` §10.
+anstelle von Fotografie — siehe `design-system/MASTER.md` §10. Die
+Farbwelten-Sektion nutzt stattdessen ein selbst gezeichnetes, live
+einfärbendes Beispielwohnzimmer (`src/components/sections/room-preview.tsx`).

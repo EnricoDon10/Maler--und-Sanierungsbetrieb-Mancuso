@@ -5,7 +5,7 @@ export function DemoBadge({ className, children = "Demo-Inhalt" }: { className?:
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-mineral-green/30 bg-mineral-green/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-mineral-green",
+        "inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-brass-dark/40 bg-brass/10 px-2.5 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-brass-dark",
         className,
       )}
     >

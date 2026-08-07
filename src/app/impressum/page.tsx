@@ -22,7 +22,7 @@ export default function ImpressumPage() {
             <h2 className="mb-3 font-editorial text-xl text-ink">Angaben gemäß § 5 TMG</h2>
             <p>
               {siteConfig.companyName}
-              {siteConfig.legalForm !== "{{RECHTSFORM}}" ? ` (${siteConfig.legalForm})` : " {{RECHTSFORM}}"}
+              {siteConfig.legalForm ? ` (${siteConfig.legalForm})` : null}
               <br />
               {siteConfig.address.street}
               <br />

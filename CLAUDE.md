@@ -43,8 +43,12 @@ festgelegt. Änderungen am visuellen System zuerst dort dokumentieren, dann
 implementieren.
 
 Kurzfassung:
-- Farben: warmes Weiß/Grafit/Stein als Basis, `--color-pigment` nur als
-  gezielter Akzent. Farbwelten-Sektion darf gesättigter sein.
+- Farben: kühles Stein-/Kalkweiß/Grafit als Basis, `--color-pigment`
+  (gedecktes Waldgrün) nur als gezielter Akzent, `--color-brass` selten als
+  Zweitakzent. **Bewusst kein warmes Creme + Terracotta-Rot mehr** — das
+  wurde vom Betreiber als generischer „KI-Look" empfunden (siehe
+  `design-system/MASTER.md` §3, Revisionshinweis). Bei zukünftigen
+  Palettenänderungen diesen Kontext nicht ignorieren.
 - Typografie: Manrope (`font-body`) für UI/Fließtext, Fraunces (`font-editorial`)
   für Display-/Headline-Typografie — beide über `next/font/google` self-hosted
   (siehe `src/lib/fonts.ts`).
@@ -52,6 +56,22 @@ Kurzfassung:
   GSAP, kein Three.js, keine zweite Motion-Library ohne zwingenden Grund.
 - `prefers-reduced-motion: reduce` muss von jeder neuen Motion-Komponente
   respektiert werden (siehe `src/hooks/use-reduced-motion.ts`).
+
+## Seitenstruktur (Stand nach Kundenfeedback)
+
+Auf ausdrücklichen Wunsch des Betreibers wurden mehrere ursprünglich geplante
+Abschnitte wieder entfernt, um die Seite nicht mit Platzhalterbildern zu
+überladen — **nicht ohne Rücksprache wieder hinzufügen**:
+- „Ausgewählte Projekte" (Bildergalerie) — entfernt, der Vorher/Nachher-
+  Vergleich ist jetzt der alleinige Referenzpunkt (`id="projekte"` liegt auf
+  `before-after.tsx`).
+- „Handwerk/Detail" — komplett entfernt.
+- „Einzugsgebiet" — komplett entfernt (Region wird stattdessen kurz in Hero/
+  Footer über `siteConfig.serviceArea` erwähnt).
+
+Die Farbwelten-Sektion nutzt statt eines Bildplatzhalters ein selbst
+gezeichnetes, live einfärbendes Beispielwohnzimmer
+(`src/components/sections/room-preview.tsx`).
 
 ## Firmenkonfiguration
 
@@ -62,8 +82,14 @@ Keine Komponente darf Telefonnummern, Adressen, Bewertungen o. Ä. hart codieren
 (Telefonnummern, Adressen, Bewertungen, Meistertitel, Zertifizierungen,
 Mitarbeiterzahlen, Jahreszahlen, Kunden, Referenzen). Fehlende Informationen
 bleiben als gut erkennbare `{{PLATZHALTER}}` stehen, bis der Betreiber echte
-Daten liefert. Demo-/Platzhalterinhalte (Bewertungen, Über-uns-Text,
-Referenzprojekte) sind im UI sichtbar mit `DemoBadge` gekennzeichnet.
+Daten liefert. Demo-/Platzhalterinhalte (Bewertungen, Über-uns-Text) sind im
+UI sichtbar mit `DemoBadge` gekennzeichnet.
+
+Firmenname, Adresse und Telefonnummer sind seit dem Kunden-Feedback vom
+07.08.2026 reale, vom Betreiber im Chat bestätigte Daten (Gelsenkirchen).
+Weiterhin offen: `email`, `siteUrl` sowie alle Felder unter `legal.*`
+(Handwerkskammer, USt-ID, Handelsregister, verantwortliche Person) — siehe
+`LEGAL_NOTES.md`.
 
 ## Bildsprache
 
@@ -89,17 +115,24 @@ gegen `<Image>`/`<img>` mit denselben `alt`-Texten ausgetauscht werden.
 ## Kontaktformular
 
 `src/components/sections/contact-form.tsx` ist vollständig validiert und
-bedienbar, aber **es existiert aktuell kein Versand-Backend** (statischer
-Export ohne Node-Server). `CONTACT_ENDPOINT` ist bewusst leer. Es wird niemals
-ein Fake-Erfolg vorgetäuscht — bei leerem Endpoint zeigt das Formular
-transparent den Status „Versand noch nicht angebunden" mit Telefon-/E-Mail-
-Fallback. Anbindungsoptionen sind im Kopfkommentar der Datei dokumentiert.
+bedienbar. Transport erfolgt **per WhatsApp-Deep-Link** (`wa.me/...`), auf
+ausdrücklichen Wunsch des Betreibers: ein gültig ausgefülltes Formular öffnet
+WhatsApp mit vorausgefüllter Nachricht in einem neuen Tab; die Nachricht wird
+erst übertragen, wenn sie in WhatsApp selbst abgesendet wird. Die aktuell
+hinterlegte Nummer (`WHATSAPP_NUMBER` in der Datei) ist eine vom Betreiber
+ausdrücklich genannte **Testnummer** (015168488353) und muss vor Livegang
+durch die echte Geschäftsnummer ersetzt werden. Bewusst nur lokal in dieser
+Datei hinterlegt, nicht in `siteConfig.whatsappNumber` — Header/Footer/
+Bottom-Bar bleiben dadurch frei von WhatsApp-Links.
 
 ## Rechtliches / Tracking
 
-Keine Analyse-/Trackingdienste (Google Analytics, Meta Pixel, Hotjar) und
-keine eingebettete Google Maps ohne expliziten Auftrag einbauen. Vor Livegang
-zwingend [`LEGAL_NOTES.md`](LEGAL_NOTES.md) durcharbeiten.
+Keine Analyse-/Trackingdienste (Google Analytics, Meta Pixel, Hotjar). Ein
+Google-Maps-Kartenausschnitt ist im Kontaktbereich eingebunden (auf
+ausdrücklichen Wunsch des Betreibers, siehe `contact.tsx` → `MapEmbed`) —
+die damit verbundene Datenübertragung an Google ist in der
+Datenschutzerklärung dokumentiert. Vor Livegang zwingend
+[`LEGAL_NOTES.md`](LEGAL_NOTES.md) durcharbeiten.
 
 ## Deployment
 
