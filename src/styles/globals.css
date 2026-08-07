@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* Farben */
+  --color-canvas: #f3f0e8;
+  --color-paper: #fbfaf6;
+  --color-white: #ffffff;
+
+  --color-ink: #151515;
+  --color-ink-soft: #34332f;
+
+  --color-stone: #d6d0c3;
+  --color-stone-light: #e9e5dc;
+  /* Gegenüber der ursprünglichen Skill-Empfehlung (#78746c) abgedunkelt, damit
+     Fließtext auf --color-canvas/--color-paper WCAG-AA (4.5:1) erreicht. */
+  --color-muted: #5c584f;
+
+  --color-pigment: #9e3f32;
+  --color-pigment-dark: #773027;
+
+  --color-mineral-green: #66705f;
+
+  /* Farbwelten */
+  --color-sw-kalk: #f2ede0;
+  --color-sw-kalk-ink: #2c2a24;
+  --color-sw-salbei: #7c8a6f;
+  --color-sw-salbei-ink: #23281f;
+  --color-sw-terracotta: #b6603f;
+  --color-sw-terracotta-ink: #2a1712;
+  --color-sw-ultramarin: #2c4270;
+  --color-sw-ultramarin-ink: #f2f0e8;
+  --color-sw-ocker: #c69a3d;
+  --color-sw-ocker-ink: #2a2210;
+
+  /* Typografie — next/font setzt --font-sans / --font-display bereits als
+     echte CSS-Variablen auf <html> (siehe src/lib/fonts.ts). Hier werden sie
+     unter eigenen Theme-Token-Namen für Tailwind-Utilities verfügbar gemacht,
+     um zyklische Custom-Property-Referenzen zu vermeiden. */
+  --font-body: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: var(--font-display), ui-serif, Georgia, serif;
+
+  --text-display-xl: clamp(2.75rem, 3rem + 6vw, 9.5rem);
+  --text-display-lg: clamp(2.25rem, 2rem + 4vw, 5.5rem);
+  --text-display-md: clamp(1.75rem, 1.5rem + 2vw, 3rem);
+  --text-heading: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Container */
+  --container-max: 1440px;
+
+  /* Easing */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-micro: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-stone);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-pigment);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pigment);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), ui-serif, serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
