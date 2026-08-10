@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { services } from "@/data/services";
 import { siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
  * Transport: WhatsApp-Deep-Link (auf ausdrücklichen Wunsch des Betreibers).
@@ -67,7 +68,7 @@ function buildWhatsAppUrl(values: FormState): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
-export function ContactForm() {
+export function ContactForm({ className }: { className?: string } = {}) {
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -111,9 +112,9 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="border border-stone bg-paper p-8 sm:p-10">
+      <div className={cn("border border-stone bg-paper p-6", className)}>
         <CheckCircle2 className="size-8 text-pigment" aria-hidden />
-        <p className="mt-4 font-editorial text-2xl text-ink">WhatsApp öffnet sich in einem neuen Tab.</p>
+        <p className="mt-4 font-body text-2xl text-ink">WhatsApp öffnet sich in einem neuen Tab.</p>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
           Ihre Angaben wurden als Nachricht vorausgefüllt. Bitte prüfen Sie den Text in WhatsApp und
           senden Sie ihn dort ab — erst dann erreicht uns Ihre Anfrage. Hat sich kein Fenster geöffnet
@@ -139,8 +140,8 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="border border-stone bg-paper p-6 sm:p-10">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+    <form noValidate onSubmit={handleSubmit} className={cn("h-full border border-stone bg-paper p-6", className)}>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Name" error={errors.name}>
           <input
             type="text"
@@ -190,7 +191,7 @@ export function ContactForm() {
 
         <Field label="Nachricht" error={errors.message} className="sm:col-span-2">
           <textarea
-            rows={5}
+            rows={3}
             value={values.message}
             onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
             aria-invalid={Boolean(errors.message)}
@@ -232,7 +233,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <Button type="submit" disabled={status === "submitting"} withArrow className="mt-8 w-full sm:w-auto">
+      <Button type="submit" disabled={status === "submitting"} withArrow className="mt-4 w-full sm:w-auto">
         {status === "submitting" ? (
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden /> Wird vorbereitet …

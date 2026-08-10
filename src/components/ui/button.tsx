@@ -10,6 +10,7 @@ const variants = {
   secondary: "bg-ink text-paper hover:bg-ink-soft px-6 py-3.5",
   outline: "border border-ink/50 text-ink hover:border-ink px-6 py-3.5",
   "outline-light": "border border-white/40 text-white hover:border-white px-6 py-3.5",
+  "outline-pigment-light": "border border-[#8dbb92] text-[#b5d0b7] hover:bg-[#8dbb92]/10 hover:border-[#b5d0b7] px-6 py-3.5",
   ghost: "text-ink underline-offset-4 hover:underline px-0 py-0",
   "ghost-light": "text-white underline-offset-4 hover:underline px-0 py-0",
 };

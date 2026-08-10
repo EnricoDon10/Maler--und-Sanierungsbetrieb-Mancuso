@@ -65,9 +65,9 @@ Definition gewollt — dort gelten die Wohnzimmer-/Pigmentfarben aus
 
 ## 4. Typografie
 
-- **UI / Navigation / Fließtext:** Manrope (Grotesk, self-hosted via `next/font`).
-- **Editorial Display:** Fraunces (hochwertige Serif mit optischer Größenachse,
-  self-hosted via `next/font`), für große Aussagen und Hero-Headlines.
+- **Gesamte Website:** Manrope (Grotesk, self-hosted via `next/font`) für
+  Navigation, Fließtext, Headlines und rechtliche Inhalte. Eine zweite
+  Display-Schrift wird bewusst nicht verwendet.
 
 ### Skala (fluid, `clamp()`)
 
@@ -169,12 +169,13 @@ CTA-Formular (öffnet WhatsApp mit vorausgefüllter Nachricht — siehe
 
 ## 14. Signature Moments
 
-1. Hero Paint-Mask Reveal (Ladesequenz, Bildfreilegung wie Farbauftrag).
+1. Hero Future Grid: eine ruhige futuristische Licht-, Raster- und Glowfläche
+   als Hintergrund hinter der Conversion-Botschaft — ohne gegenständliches Motiv.
 2. Große editoriale Statement-Section (Trust/Intro).
 3. Interaktive Farbwelten mit illustriertem Beispielwohnzimmer
-   (`RoomPreview`): Wand- und Möbelfarbe animieren live und weich beim
-   Klick auf ein Pigment — kein Bildwechsel/Crossfade, sondern derselbe Raum
-   in neuer Farbe.
+   (`RoomPreview`): Nur die Wandfläche animiert live und weich beim Klick auf
+   ein Pigment — Sofa, Möbel, Licht und Proportionen bleiben unverändert, damit
+   die Farbwirkung eindeutig vergleichbar bleibt.
 4. Vorher/Nachher-Vergleich als alleiniger Referenzpunkt der Seite (Pointer,
    Touch, Tastatur) — bewusst ohne zusätzliche Projektbild-Galerie, um den
    Abschnitt nicht mit Platzhalterbildern zu verwässern.

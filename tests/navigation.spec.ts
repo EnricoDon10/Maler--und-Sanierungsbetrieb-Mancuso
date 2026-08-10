@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("Navigation", () => {
   test("Homepage lädt mit Hero-Headline", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Räume verändern");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Ihr Haus in besten Händen");
   });
 
   test("Desktop-Navigation springt zu Sektionen", async ({ page }) => {

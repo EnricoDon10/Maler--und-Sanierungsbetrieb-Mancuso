@@ -16,11 +16,11 @@ export function WhyUs() {
               delay={index * 0.08}
               className="flex gap-6 border-b border-stone py-10"
             >
-              <span className="font-editorial text-3xl italic text-pigment">
+              <span className="font-body text-3xl italic text-pigment">
                 {String(principle.index).padStart(2, "0")}
               </span>
               <div>
-                <p className="font-editorial text-xl text-ink">{principle.title}</p>
+                <p className="font-body text-xl text-ink">{principle.title}</p>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{principle.description}</p>
               </div>
             </Reveal>

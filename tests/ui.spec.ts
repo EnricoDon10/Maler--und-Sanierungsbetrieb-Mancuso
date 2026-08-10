@@ -1,16 +1,26 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("UI-Elemente", () => {
-  test("FAQ-Accordion öffnet und schließt Einträge einzeln", async ({ page }) => {
-    await page.goto("/#faq");
-    const faqSection = page.locator("#faq");
-    const firstQuestion = faqSection.getByRole("button", { name: /Wie läuft eine Anfrage ab/ });
-    const secondQuestion = faqSection.getByRole("button", { name: /Wie schnell erhalte ich ein Angebot/ });
+  test("Hero bleibt auf eine klare Leistungsaktion fokussiert", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.locator("#top");
+    await expect(hero.getByRole("link", { name: "Leistungen ansehen" })).toBeVisible();
+    await expect(hero.getByRole("link", { name: "Erstgespräch anfragen" })).toHaveCount(0);
+    await expect(hero.getByText("Einzugsgebiet")).toHaveCount(0);
+    await expect(hero.getByText("Erster Schritt")).toHaveCount(0);
+  });
 
-    await expect(firstQuestion).toHaveAttribute("aria-expanded", "true");
-    await secondQuestion.click();
-    await expect(secondQuestion).toHaveAttribute("aria-expanded", "true");
-    await expect(firstQuestion).toHaveAttribute("aria-expanded", "false");
+  test("Hero teasert die nächste Sektion an und FAQ ist entfernt", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const heroHeight = await page.locator("#top").evaluate((section) => Math.round(section.getBoundingClientRect().height));
+    const nextSectionTop = await page.locator("#leistungen").evaluate((section) => Math.round(section.getBoundingClientRect().top));
+
+    expect(heroHeight).toBeGreaterThanOrEqual(720);
+    expect(heroHeight).toBeLessThan(900);
+    expect(nextSectionTop).toBeGreaterThanOrEqual(720);
+    expect(nextSectionTop).toBeLessThan(900);
+    await expect(page.locator("#faq")).toHaveCount(0);
   });
 
   test("Vorher/Nachher-Regler ist per Tastatur bedienbar", async ({ page }) => {
@@ -30,6 +40,30 @@ test.describe("UI-Elemente", () => {
     const terracottaButton = section.getByRole("button", { name: "Terracotta" });
     await terracottaButton.click();
     await expect(terracottaButton).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("Farbwelten verändert nur die Wand im gerahmten Beispielraum", async ({ page }) => {
+    await page.goto("/#farbwelten");
+    const section = page.locator("#farbwelten");
+    const wall = section.locator("svg rect").first();
+    const sofa = section.locator('[data-furniture="sofa"] rect');
+    const sectionBackground = await section.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const wallBefore = await wall.evaluate((element) => getComputedStyle(element).fill);
+    const sofaBefore = await sofa.evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fill));
+    const sofaOpacity = await sofa.evaluateAll((elements) => elements.map((element) => getComputedStyle(element).opacity));
+
+    await section.getByRole("button", { name: "Ultramarin" }).click();
+
+    await expect(section.getByRole("button", { name: "Ultramarin" })).toHaveAttribute("aria-pressed", "true");
+    const sectionBackgroundAfter = await section.evaluate((element) => getComputedStyle(element).backgroundColor);
+    const sofaAfter = await sofa.evaluateAll((elements) => elements.map((element) => getComputedStyle(element).fill));
+    expect(sectionBackgroundAfter).toBe(sectionBackground);
+    await expect.poll(() => wall.evaluate((element) => getComputedStyle(element).fill)).not.toBe(wallBefore);
+    const wallAfter = await wall.evaluate((element) => getComputedStyle(element).fill);
+    expect(wallAfter).not.toBe(wallBefore);
+    expect(sofaAfter).toEqual(sofaBefore);
+    expect(sofaOpacity.every((opacity) => opacity === "1")).toBe(true);
+    await expect(section.locator("figure")).toBeVisible();
   });
 
   test("Keine horizontale Overbreite auf Mobile", async ({ page }) => {

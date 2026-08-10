@@ -15,11 +15,11 @@ export default function DatenschutzPage() {
         <div className="mb-8">
           <DemoBadge>Vor Livegang prüfen — siehe LEGAL_NOTES.md</DemoBadge>
         </div>
-        <h1 className="font-editorial text-display-md text-ink">Datenschutzerklärung</h1>
+        <h1 className="font-body text-display-md text-ink">Datenschutzerklärung</h1>
 
         <div className="mt-12 space-y-10 text-sm leading-relaxed text-ink-soft">
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">1. Verantwortlicher</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">1. Verantwortlicher</h2>
             <p>
               {siteConfig.companyName}
               <br />
@@ -32,7 +32,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">2. Hosting</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">2. Hosting</h2>
             <p>
               Diese Website wird als statischer Export bei IONOS gehostet. Beim Aufruf der Seiten
               verarbeitet der Hosting-Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse,
@@ -42,7 +42,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">3. Google Maps (Kartendarstellung)</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">3. Google Maps (Kartendarstellung)</h2>
             <p>
               Im Bereich „Kontakt&quot; binden wir einen Kartenausschnitt von Google Maps ein, um unseren
               Standort anzuzeigen. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street,
@@ -64,7 +64,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">4. Kontaktformular &amp; WhatsApp</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">4. Kontaktformular &amp; WhatsApp</h2>
             <p>
               Das Kontaktformular verarbeitet Ihre Eingaben (Name, Telefon optional, E-Mail-Adresse,
               gewählte Leistung, Nachricht) zunächst ausschließlich lokal im Browser zur Eingabeprüfung.
@@ -78,7 +78,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">5. Keine Analyse- oder Trackingdienste</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">5. Keine Analyse- oder Trackingdienste</h2>
             <p>
               Diese Website bindet keine Analyse- oder Trackingdienste zu Marketingzwecken ein (z. B.
               Google Analytics, Meta Pixel, Hotjar) und setzt keine entsprechenden Cookies.
@@ -86,7 +86,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">6. Ihre Rechte</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">6. Ihre Rechte</h2>
             <p>
               Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung
               Ihrer personenbezogenen Daten sowie ein Recht auf Datenübertragbarkeit und Widerspruch.
@@ -96,7 +96,7 @@ export default function DatenschutzPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">7. Änderung dieser Datenschutzerklärung</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">7. Änderung dieser Datenschutzerklärung</h2>
             <p>
               Diese Datenschutzerklärung wird angepasst, sobald sich der Funktionsumfang der Website
               ändert (z. B. Anbindung eines zusätzlichen Formular-Versands, Einbindung weiterer Dienste).

@@ -33,7 +33,7 @@ export function SectionHeading({
       ) : null}
       <h2
         className={cn(
-          "font-editorial text-balance leading-[1.05]",
+          "font-body text-balance leading-[1.05]",
           size === "lg" ? "text-display-lg" : "text-display-md",
           light ? "text-white" : "text-ink",
         )}

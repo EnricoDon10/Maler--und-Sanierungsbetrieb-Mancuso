@@ -15,11 +15,11 @@ export default function ImpressumPage() {
         <div className="mb-8">
           <DemoBadge>Vor Livegang prüfen — siehe LEGAL_NOTES.md</DemoBadge>
         </div>
-        <h1 className="font-editorial text-display-md text-ink">Impressum</h1>
+        <h1 className="font-body text-display-md text-ink">Impressum</h1>
 
         <div className="mt-12 space-y-10 text-sm leading-relaxed text-ink-soft">
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Angaben gemäß § 5 TMG</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Angaben gemäß § 5 TMG</h2>
             <p>
               {siteConfig.companyName}
               {siteConfig.legalForm ? ` (${siteConfig.legalForm})` : null}
@@ -31,12 +31,12 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Vertreten durch</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Vertreten durch</h2>
             <p>{siteConfig.legal.responsiblePerson}</p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Kontakt</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Kontakt</h2>
             <p>
               Telefon: {siteConfig.phone}
               <br />
@@ -45,7 +45,7 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Handwerksrechtliche Angaben</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Handwerksrechtliche Angaben</h2>
             <p>
               Zuständige Handwerkskammer: {siteConfig.legal.chamber}
               <br />
@@ -54,26 +54,26 @@ export default function ImpressumPage() {
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Umsatzsteuer-ID</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Umsatzsteuer-ID</h2>
             <p>
               Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: {siteConfig.legal.vatId}
             </p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">Registereintrag</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">Registereintrag</h2>
             <p>{siteConfig.legal.registrationCourt}</p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">
+            <h2 className="mb-3 font-body text-xl text-ink">
               Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
             </h2>
             <p>{siteConfig.legal.responsiblePerson}</p>
           </section>
 
           <section>
-            <h2 className="mb-3 font-editorial text-xl text-ink">EU-Streitschlichtung</h2>
+            <h2 className="mb-3 font-body text-xl text-ink">EU-Streitschlichtung</h2>
             <p>
               Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:{" "}
               <a

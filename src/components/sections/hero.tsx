@@ -4,79 +4,58 @@ import { motion, useReducedMotion as useMotionReducedMotion } from "motion/react
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { ArtisticPlaceholder } from "@/components/ui/artistic-placeholder";
-import { TextReveal } from "@/components/motion/text-reveal";
-import { MaskReveal } from "@/components/motion/mask-reveal";
+import { HeroBackground } from "@/components/sections/hero-background";
 
 export function Hero() {
   const prefersReduced = useMotionReducedMotion();
 
   return (
-    <section id="top" className="relative overflow-hidden bg-canvas pb-20 pt-32 sm:pb-28 sm:pt-40 lg:pb-32 lg:pt-44">
-      <Container>
-        <motion.p
-          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-pigment"
-        >
-          {siteConfig.claim}
-          {siteConfig.serviceArea ? ` · ${siteConfig.serviceArea}` : null}
-        </motion.p>
-
-        <TextReveal
-          as="h1"
-          lines={["Räume verändern.", "Werte erhalten."]}
-          delay={0.15}
-          className="max-w-[62%] font-editorial text-display-xl leading-[0.95] tracking-[-0.03em] text-ink sm:max-w-[70%] lg:max-w-[58%]"
-          lineClassName="italic"
-        />
-
-        <div className="relative mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-8">
+    <section id="top" className="hero-screen relative overflow-hidden bg-ink pb-16 pt-28 text-paper sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+      <HeroBackground prefersReduced={prefersReduced} />
+      <Container className="relative z-10">
+        <div className="relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
           <motion.div
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: prefersReduced ? 0 : 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="order-2 flex flex-col gap-8 self-end lg:order-1 lg:col-span-5"
+            transition={{ duration: prefersReduced ? 0.01 : 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="order-1 flex flex-col gap-8 lg:order-1 lg:col-span-10"
           >
-            <p className="max-w-md text-body-lg leading-relaxed text-ink-soft">
-              Wir gestalten Oberflächen mit Sorgfalt: Innenanstriche, Fassaden, Lackierarbeiten
-              und Sanierung — präzise geplant und sauber ausgeführt.
+            <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-white/60">
+              {siteConfig.claim}
+              {siteConfig.serviceArea ? ` · ${siteConfig.serviceArea}` : null}
+            </p>
+
+            <h1 className="max-w-none font-body font-semibold text-[clamp(2.35rem,3.8vw,3.75rem)] leading-[0.96] tracking-[-0.055em] text-paper">
+              <motion.span
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: "105%" }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: prefersReduced ? 0.01 : 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="block overflow-hidden"
+              >
+                <span className="block lg:whitespace-nowrap">Ihr Haus in besten Händen:</span>
+              </motion.span>
+              <motion.span
+                initial={prefersReduced ? { opacity: 1, y: 0 } : { opacity: 0, y: "105%" }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: prefersReduced ? 0.01 : 0.8, delay: prefersReduced ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="block overflow-hidden"
+              >
+                <span className="block text-[#a9c3aa] lg:whitespace-nowrap">Sanieren und Gestalten aus einer Hand</span>
+              </motion.span>
+            </h1>
+
+            <p className="max-w-xl text-body-lg leading-relaxed text-white/72">
+              Sie planen einen Anstrich, eine Sanierung oder einen Raum, der endlich stimmt? Wir
+              schauen gemeinsam hin — vor dem ersten Pinselstrich.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
-              <Button href="#kontakt" withArrow>
-                Projekt anfragen
-              </Button>
-              <Button href={siteConfig.phoneHref} variant="ghost">
-                {siteConfig.phone}
+              <Button href="#leistungen" variant="outline-pigment-light" withArrow>
+                Leistungen ansehen
               </Button>
             </div>
-
-            <dl className="grid max-w-md grid-cols-2 gap-6 border-t border-stone pt-6">
-              <div>
-                <dt className="text-[0.75rem] uppercase tracking-[0.1em] text-muted">Einzugsgebiet</dt>
-                <dd className="mt-1 font-editorial text-lg text-ink">
-                  {siteConfig.serviceArea || "Auf Anfrage"}
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[0.75rem] uppercase tracking-[0.1em] text-muted">Leistungen</dt>
-                <dd className="mt-1 font-editorial text-lg text-ink">Innen · Fassade · Lack</dd>
-              </div>
-            </dl>
           </motion.div>
 
-          <div className="order-1 lg:order-2 lg:col-span-7 lg:-mt-28">
-            <MaskReveal delay={0.05} duration={1.15}>
-              <ArtisticPlaceholder
-                tone="stone"
-                seed={4}
-                label="Wohnraum mit frischem Wandanstrich"
-                className="aspect-[4/5] w-full sm:aspect-[16/11] lg:aspect-[5/6]"
-              />
-            </MaskReveal>
-          </div>
         </div>
       </Container>
     </section>

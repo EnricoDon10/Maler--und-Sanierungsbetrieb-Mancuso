@@ -32,7 +32,7 @@ export function Accordion({ items, className }: { items: AccordionEntry[]; class
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className="flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className="font-editorial text-heading text-ink">{item.question}</span>
+                <span className="font-body text-heading text-ink">{item.question}</span>
                 <Plus
                   aria-hidden
                   className={cn(

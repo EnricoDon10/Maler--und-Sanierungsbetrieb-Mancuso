@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { manrope, fraunces } from "@/lib/fonts";
+import { manrope } from "@/lib/fonts";
 import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: "/mancuso-favicon.png",
   },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="de" className={`${manrope.variable} ${fraunces.variable}`}>
+    <html lang="de" className={manrope.variable}>
       <body>
         <a
           href="#main"

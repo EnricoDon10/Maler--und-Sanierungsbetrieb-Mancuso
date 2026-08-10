@@ -1,29 +1,39 @@
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
-export function Wordmark({ className, light = false }: { className?: string; light?: boolean }) {
+type WordmarkProps = {
+  className?: string;
+  light?: boolean;
+  full?: boolean;
+};
+
+export function Wordmark({ className, light = false, full = false }: WordmarkProps) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
+    <span
+      className={cn(
+        "inline-flex shrink-0 flex-col justify-center",
+        full
+          ? "w-72 gap-1.5 rounded-md border border-white/15 bg-paper p-4"
+          : "w-64 gap-0.5 sm:w-72",
+        !full && light ? "rounded-md border border-white/15 bg-paper p-2" : null,
+        className,
+      )}
+    >
+      <Image
+        src="/mancuso-logo-transparent.png"
+        alt="Maler- und Sanierungsbetrieb Mancuso GmbH"
+        width={1976}
+        height={475}
+        priority={!full}
+        className={cn("block h-auto w-full object-contain", full ? "" : "max-h-11 sm:max-h-12")}
+      />
       <span
         className={cn(
-          "flex size-8 shrink-0 items-center justify-center border font-editorial text-base italic",
-          light ? "border-white/40 text-white" : "border-ink/30 text-ink",
+          "font-body font-semibold uppercase leading-none tracking-[0.16em] text-[#022046]",
+          full ? "text-center text-[0.65rem]" : "translate-x-2 text-center text-[0.48rem]",
         )}
-        aria-hidden
       >
-        M
-      </span>
-      <span className="flex flex-col leading-[1.05]">
-        <span className={cn("font-editorial text-[1.05rem] tracking-[-0.01em]", light ? "text-white" : "text-ink")}>
-          Mancuso
-        </span>
-        <span
-          className={cn(
-            "text-[0.625rem] font-semibold uppercase tracking-[0.16em]",
-            light ? "text-white/60" : "text-muted",
-          )}
-        >
-          Malerbetrieb
-        </span>
+        Maler- und Sanierungsbetrieb
       </span>
     </span>
   );

@@ -66,7 +66,6 @@ export const siteConfig = {
     { label: "Referenzen", href: "#projekte" },
     { label: "Über uns", href: "#ueber-uns" },
     { label: "Ablauf", href: "#ablauf" },
-    { label: "FAQ", href: "#faq" },
     { label: "Kontakt", href: "#kontakt" },
   ],
 } as const;

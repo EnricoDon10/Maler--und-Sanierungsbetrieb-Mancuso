@@ -11,7 +11,7 @@ export function Footer() {
       <Container>
         <div className="grid grid-cols-1 gap-12 pb-16 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div className="max-w-xs">
-            <Wordmark light />
+            <Wordmark light full />
             <p className="mt-6 text-sm leading-relaxed text-white/60">
               {siteConfig.claim} für {siteConfig.serviceArea || "Ihre Region"}. Präzise Ausführung,
               klare Kommunikation, hochwertige Materialien.

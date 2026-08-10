@@ -37,10 +37,10 @@ export function Services() {
                     activeIndex === index ? "text-ink" : "text-ink/45 hover:text-ink/70",
                   )}
                 >
-                  <span className="font-editorial text-base italic text-pigment">
+                  <span className="font-body text-base italic text-pigment">
                     {String(service.index).padStart(2, "0")}
                   </span>
-                  <span className="font-editorial text-3xl tracking-[-0.01em]">{service.title}</span>
+                  <span className="font-body text-3xl tracking-[-0.01em]">{service.title}</span>
                 </button>
               </li>
             ))}

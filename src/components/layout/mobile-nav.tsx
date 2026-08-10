@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { siteConfig } from "@/config/site";
 import { useLockBodyScroll } from "@/hooks/use-lock-body-scroll";
 import { Button } from "@/components/ui/button";
+import { Wordmark } from "./wordmark";
 
 type MobileNavProps = {
   open: boolean;
@@ -65,7 +66,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex items-center justify-between px-5 py-5 sm:px-8">
-            <span className="font-editorial text-lg italic">Mancuso</span>
+            <Wordmark light />
             <button
               ref={closeButtonRef}
               type="button"
@@ -83,7 +84,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 key={item.href}
                 href={item.href}
                 onClick={onClose}
-                className="font-editorial text-[clamp(2rem,7vw,3.5rem)] leading-[1.15] text-paper/90 transition-colors hover:text-pigment"
+                className="font-body text-[clamp(2rem,7vw,3.5rem)] leading-[1.15] text-paper/90 transition-colors hover:text-pigment"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 + index * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}

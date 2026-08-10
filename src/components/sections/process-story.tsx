@@ -40,7 +40,7 @@ export function ProcessStory() {
               <p className="mb-4 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-pigment">
                 Ablauf
               </p>
-              <h2 className="font-editorial text-display-md leading-[1.05] tracking-[-0.02em] text-ink">
+              <h2 className="font-body text-display-md leading-[1.05] tracking-[-0.02em] text-ink">
                 Unsere Arbeitsweise
               </h2>
 
@@ -55,7 +55,7 @@ export function ProcessStory() {
                     >
                       <span
                         className={cn(
-                          "font-editorial text-lg italic transition-colors duration-300",
+                          "font-body text-lg italic transition-colors duration-300",
                           index === activeIndex ? "text-pigment" : "text-muted/60",
                         )}
                       >
@@ -90,10 +90,10 @@ export function ProcessStory() {
                   }}
                   className="flex flex-col justify-center gap-4 border-t border-stone py-10 first:border-t-0 lg:min-h-[60vh] lg:border-t-0 lg:py-0"
                 >
-                  <span className="font-editorial text-6xl italic text-stone sm:text-8xl">
+                  <span className="font-body text-6xl italic text-stone sm:text-8xl">
                     {String(step.index).padStart(2, "0")}
                   </span>
-                  <h3 className="font-editorial text-3xl text-ink sm:text-4xl">{step.title}</h3>
+                  <h3 className="font-body text-3xl text-ink sm:text-4xl">{step.title}</h3>
                   <p className="max-w-md text-base leading-relaxed text-muted lg:hidden">{step.description}</p>
                 </div>
               ))}

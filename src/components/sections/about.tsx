@@ -28,7 +28,7 @@ export function About() {
                 </p>
                 <DemoBadge>Demo-Text</DemoBadge>
               </div>
-              <h2 className="max-w-lg font-editorial text-display-md leading-[1.05] tracking-[-0.02em] text-ink">
+              <h2 className="max-w-lg font-body text-display-md leading-[1.05] tracking-[-0.02em] text-ink">
                 Handwerk, das genau hinschaut.
               </h2>
               <p className="mt-6 max-w-md text-body-lg leading-relaxed text-muted">
