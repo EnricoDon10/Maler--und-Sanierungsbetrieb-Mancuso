@@ -1,33 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { isConfiguredValue, siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
+import { ExternalMap } from "@/components/privacy/external-map";
 import { ContactForm } from "./contact-form";
-
-/**
- * Google-Maps-Kartenausschnitt zur Adresse. Bindet beim Laden der Seite eine
- * Google-Ressource ein (IP-Adresse wird an Google übertragen) — siehe dazu
- * den entsprechenden Abschnitt in der Datenschutzerklärung sowie
- * LEGAL_NOTES.md. Auf Wunsch des Betreibers bewusst direkt eingebettet statt
- * über eine zusätzliche Klick-zum-Laden-Bestätigung.
- */
-function MapEmbed({ className }: { className?: string }) {
-  const fullAddress = `${siteConfig.companyName}, ${siteConfig.address.street}, ${siteConfig.address.postalCode} ${siteConfig.address.city}`;
-  const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&z=15&output=embed`;
-
-  return (
-    <div className={cn("overflow-hidden border border-white/15", className)}>
-      <iframe
-        src={mapSrc}
-        title={`Standort von ${siteConfig.companyName} auf Google Maps`}
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-        className="h-64 w-full border-0 grayscale-[0.2] sm:h-72"
-      />
-    </div>
-  );
-}
 
 function ManagingDirectorPlaceholder() {
   return (
@@ -55,7 +31,7 @@ function ManagingDirectorPlaceholder() {
 }
 
 export function Contact() {
-  const emailAvailable = !siteConfig.email.includes("{{");
+  const emailAvailable = isConfiguredValue(siteConfig.email);
 
   return (
     <section id="kontakt" className="bg-ink py-20 text-paper sm:py-24">
@@ -110,7 +86,9 @@ export function Contact() {
             </Reveal>
           </div>
 
-          <MapEmbed className="lg:col-span-12" />
+          <div className="lg:col-span-12">
+            <ExternalMap />
+          </div>
         </div>
       </Container>
     </section>

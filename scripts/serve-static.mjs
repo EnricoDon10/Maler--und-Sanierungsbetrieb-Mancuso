@@ -13,7 +13,6 @@ import {
   resolve,
 } from "node:path";
 
-const outputDirectory = resolve(process.cwd(), "out");
 const argumentsList = process.argv.slice(2);
 
 function readOption(name, fallback) {
@@ -25,6 +24,7 @@ function readOption(name, fallback) {
     : fallback;
 }
 
+const outputDirectory = resolve(process.cwd(), readOption("--root", "out"));
 const hostname = readOption("--hostname", process.env.HOSTNAME ?? "localhost");
 const portValue = readOption("--port", process.env.PORT ?? "3002");
 const port = Number.parseInt(portValue, 10);

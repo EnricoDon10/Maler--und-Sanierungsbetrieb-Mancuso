@@ -71,30 +71,31 @@ src/
 ## Unternehmensdaten ersetzen
 
 Alle Kontakt-/Firmendaten stammen ausschließlich aus
-[`src/config/site.ts`](src/config/site.ts). Mit `{{PLATZHALTER}}` markierte
-Werte müssen vor dem Livegang durch echte Daten ersetzt werden — siehe die
-Kommentare in der Datei sowie [`LEGAL_NOTES.md`](LEGAL_NOTES.md).
+[`src/config/site.ts`](src/config/site.ts). Leere Werte sind bewusst nicht
+verifiziert und müssen vor dem Livegang durch echte Daten ersetzt werden —
+siehe [`docs/MISSING_INFORMATION.md`](docs/MISSING_INFORMATION.md) und
+[`LEGAL_NOTES.md`](LEGAL_NOTES.md).
 
 ## Kontaktformular
 
-Das Formular ist vollständig client-seitig validiert (Pflichtfelder,
-E-Mail-Format, Honeypot, Lade-/Erfolgs-/Fehlerzustand). Der statische Export
-läuft ohne Node-Server — als Transport öffnet ein gültig ausgefülltes
-Formular **WhatsApp mit vorausgefüllter Nachricht** in einem neuen Tab. Die
-aktuell hinterlegte Nummer ist eine vom Betreiber genannte **Testnummer** und
-muss vor Livegang ersetzt werden. Details stehen im Kopfkommentar von
-[`src/components/sections/contact-form.tsx`](src/components/sections/contact-form.tsx).
+Das Formular ist client-seitig validiert (Pflichtfelder, E-Mail-Format,
+Honeypot und verständliche Zustände). Aktuell ist die geschäftliche E-Mail
+`Info@malerbetrieb-mancuso.de` als `mailto:`-Transport konfiguriert. Das
+Formular öffnet das E-Mail-Programm mit einer vorbereiteten Nachricht; der
+Nutzer muss sie dort selbst prüfen und absenden. Es gibt keinen fingierten
+Server-Erfolg und keine automatische Speicherung im Projekt.
 
 ## Kontaktbereich: Google Maps
 
-Der Kontaktbereich bindet einen Google-Maps-Kartenausschnitt zur Adresse ein
-(`src/components/sections/contact.tsx` → `MapEmbed`). Das entsprechende
-Datenschutz-Kapitel in [`src/app/datenschutz/page.tsx`](src/app/datenschutz/page.tsx)
-ist bereits angepasst.
+Der Kontaktbereich zeigt zunächst einen lokalen Platzhalter. Google Maps wird
+erst nach einer ausdrücklichen Auswahl in der Consent-Oberfläche geladen;
+`Cookie-Einstellungen` bleibt im Footer erreichbar. Die Entscheidung liegt
+versioniert in `localStorage` unter `mancuso-consent`.
 
 ## Deployment
 
-Siehe [`DEPLOY_IONOS.md`](DEPLOY_IONOS.md).
+Siehe [`DEPLOY_IONOS.md`](DEPLOY_IONOS.md) und den geprüften Release-Ordner
+[`export/`](export/). Der finale Übergabestand liegt unter `export/out/`.
 
 ## Bildplatzhalter
 

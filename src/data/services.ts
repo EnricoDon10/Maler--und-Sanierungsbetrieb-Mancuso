@@ -12,7 +12,7 @@ export const services: Service[] = [
     index: 1,
     title: "Innenanstriche",
     description:
-      "Wände und Decken in Wohn- und Gewerberäumen — von der Untergrundprüfung bis zum finalen, gleichmäßigen Anstrich.",
+      "Wände und Decken in Wohn- und Gewerberäumen, von der Untergrundprüfung bis zum finalen, gleichmäßigen Anstrich.",
     tone: "kalk",
   },
   {
@@ -25,7 +25,7 @@ export const services: Service[] = [
   {
     index: 3,
     title: "Lackierarbeiten",
-    description: "Türen, Zargen, Heizkörper und Holzbauteile — sauber vorbereitet und präzise lackiert.",
+    description: "Türen, Zargen, Heizkörper und Holzbauteile, sauber vorbereitet und präzise lackiert.",
     tone: "ink",
   },
   {
@@ -43,7 +43,7 @@ export const services: Service[] = [
   {
     index: 6,
     title: "Renovierung",
-    description: "Komplette Renovierung einzelner Räume oder ganzer Wohnungen — koordiniert und aus einer Hand.",
+    description: "Komplette Renovierung einzelner Räume oder ganzer Wohnungen, koordiniert und aus einer Hand.",
     tone: "salbei",
   },
   {

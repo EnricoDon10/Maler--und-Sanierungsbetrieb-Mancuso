@@ -20,7 +20,7 @@ export function Services() {
         <SectionHeading
           eyebrow="Leistungen"
           title="Was wir für Sie ausführen"
-          description="Von der einzelnen Wand bis zur vollständigen Sanierung — jede Leistung mit demselben Anspruch an Sauberkeit und Präzision."
+          description="Von der einzelnen Wand bis zur vollständigen Sanierung, jede Leistung mit demselben Anspruch an Sauberkeit und Präzision."
         />
 
         {/* Desktop: typografische Liste mit wechselndem Bildpanel */}
@@ -74,7 +74,7 @@ export function Services() {
           <Reveal>
             <Accordion
               items={services.map((service) => ({
-                question: `${String(service.index).padStart(2, "0")} — ${service.title}`,
+                question: `${String(service.index).padStart(2, "0")} · ${service.title}`,
                 answer: service.description,
               }))}
             />

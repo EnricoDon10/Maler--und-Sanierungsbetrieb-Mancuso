@@ -87,9 +87,9 @@ UI sichtbar mit `DemoBadge` gekennzeichnet.
 
 Firmenname, Adresse und Telefonnummer sind seit dem Kunden-Feedback vom
 07.08.2026 reale, vom Betreiber im Chat bestätigte Daten (Gelsenkirchen).
-Weiterhin offen: `email`, `siteUrl` sowie alle Felder unter `legal.*`
+Weiterhin offen: `siteUrl` sowie alle Felder unter `legal.*`
 (Handwerkskammer, USt-ID, Handelsregister, verantwortliche Person) — siehe
-`LEGAL_NOTES.md`.
+`docs/MISSING_INFORMATION.md` und `LEGAL_NOTES.md`.
 
 ## Bildsprache
 
@@ -115,23 +115,17 @@ gegen `<Image>`/`<img>` mit denselben `alt`-Texten ausgetauscht werden.
 ## Kontaktformular
 
 `src/components/sections/contact-form.tsx` ist vollständig validiert und
-bedienbar. Transport erfolgt **per WhatsApp-Deep-Link** (`wa.me/...`), auf
-ausdrücklichen Wunsch des Betreibers: ein gültig ausgefülltes Formular öffnet
-WhatsApp mit vorausgefüllter Nachricht in einem neuen Tab; die Nachricht wird
-erst übertragen, wenn sie in WhatsApp selbst abgesendet wird. Die aktuell
-hinterlegte Nummer (`WHATSAPP_NUMBER` in der Datei) ist eine vom Betreiber
-ausdrücklich genannte **Testnummer** (015168488353) und muss vor Livegang
-durch die echte Geschäftsnummer ersetzt werden. Bewusst nur lokal in dieser
-Datei hinterlegt, nicht in `siteConfig.whatsappNumber` — Header/Footer/
-Bottom-Bar bleiben dadurch frei von WhatsApp-Links.
+bedienbar. Der statische Export verwendet die verifizierte geschäftliche
+E-Mail-Adresse in `siteConfig` als `mailto:`-Transport. Das Formular öffnet
+eine vorbereitete Nachricht im E-Mail-Programm; erst der Nutzer sendet sie
+dort selbst ab. Es gibt keinen fingierten Server-Erfolg.
 
 ## Rechtliches / Tracking
 
-Keine Analyse-/Trackingdienste (Google Analytics, Meta Pixel, Hotjar). Ein
-Google-Maps-Kartenausschnitt ist im Kontaktbereich eingebunden (auf
-ausdrücklichen Wunsch des Betreibers, siehe `contact.tsx` → `MapEmbed`) —
-die damit verbundene Datenübertragung an Google ist in der
-Datenschutzerklärung dokumentiert. Vor Livegang zwingend
+Keine Analyse-/Trackingdienste (Google Analytics, Meta Pixel, Hotjar). Google
+Maps wird im Kontaktbereich erst nach Consent geladen; die Freigabe kann über
+`Cookie-Einstellungen` im Footer widerrufen werden. Vor Livegang zwingend
+[`docs/FINAL_LAUNCH_REPORT.md`](docs/FINAL_LAUNCH_REPORT.md) und
 [`LEGAL_NOTES.md`](LEGAL_NOTES.md) durcharbeiten.
 
 ## Deployment
@@ -139,3 +133,13 @@ Datenschutzerklärung dokumentiert. Vor Livegang zwingend
 Siehe [`DEPLOY_IONOS.md`](DEPLOY_IONOS.md). Das Remote-Zielverzeichnis ist als
 `{{REMOTE_MALERBETRIEB_DIRECTORY}}` markiert und muss vor dem ersten
 Produktivdeployment einmal geprüft und gesetzt werden — nicht raten.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

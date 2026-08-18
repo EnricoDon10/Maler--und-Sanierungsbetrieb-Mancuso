@@ -1,31 +1,11 @@
 "use client";
 
-import { CheckCircle2, Loader2, MessageCircle, Phone } from "lucide-react";
+import { Loader2, Mail, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { services } from "@/data/services";
-import { siteConfig } from "@/config/site";
+import { isConfiguredValue, siteConfig } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-/**
- * Transport: WhatsApp-Deep-Link (auf ausdrücklichen Wunsch des Betreibers).
- *
- * Der statische IONOS-Export läuft ohne Node-Server, daher gibt es keinen
- * klassischen Formular-Versand per E-Mail/Backend. Stattdessen öffnet ein
- * gültig ausgefülltes Formular WhatsApp mit einer vorausgefüllten Nachricht
- * an die unten hinterlegte Nummer — die Nachricht wird erst übertragen, wenn
- * der/die Nutzer:in sie in WhatsApp selbst absendet (siehe Datenschutz­-
- * erklärung, Abschnitt „Kontaktformular & WhatsApp").
- *
- * WICHTIG: `WHATSAPP_NUMBER` ist aktuell eine vom Betreiber ausdrücklich als
- * TESTNUMMER genannte Nummer (015168488353 → 4915168488353). Vor dem
- * Livegang muss sie durch die echte Geschäfts-WhatsApp-Nummer ersetzt (oder
- * durch eine WhatsApp-Business-API-Anbindung ersetzt) werden. Bewusst nur
- * hier lokal hinterlegt, nicht in `siteConfig.whatsappNumber` — dadurch
- * bleibt der Rest der Website (Header, Footer, Bottom-Bar) frei von
- * WhatsApp-Kontaktwegen, wie vom Betreiber gewünscht.
- */
-const WHATSAPP_NUMBER = "4915168488353";
 
 type FormState = {
   name: string;
@@ -33,8 +13,7 @@ type FormState = {
   email: string;
   service: string;
   message: string;
-  privacy: boolean;
-  company: string; // Honeypot — für Menschen unsichtbar
+  company: string;
 };
 
 const initialState: FormState = {
@@ -43,16 +22,16 @@ const initialState: FormState = {
   email: "",
   service: services[0]?.title ?? "",
   message: "",
-  privacy: false,
   company: "",
 };
 
 type Errors = Partial<Record<keyof FormState, string>>;
-type Status = "idle" | "submitting" | "sent";
+type Status = "idle" | "submitting" | "sent" | "unavailable";
+type Transport = "whatsapp" | "email";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function buildWhatsAppUrl(values: FormState): string {
+function buildContactTarget(values: FormState): { transport: Transport; url: string } | null {
   const lines = [
     `Neue Anfrage über die Website (${siteConfig.companyName}):`,
     "",
@@ -64,65 +43,84 @@ function buildWhatsAppUrl(values: FormState): string {
     "Nachricht:",
     values.message,
   ].filter((line): line is string => line !== null);
+  const message = lines.join("\n");
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+  if (isConfiguredValue(siteConfig.whatsappNumber)) {
+    const normalizedNumber = siteConfig.whatsappNumber.replace(/\D/g, "");
+    return {
+      transport: "whatsapp",
+      url: `https://wa.me/${normalizedNumber}?text=${encodeURIComponent(message)}`,
+    };
+  }
+
+  if (isConfiguredValue(siteConfig.email)) {
+    return {
+      transport: "email",
+      url: `mailto:${siteConfig.email}?subject=${encodeURIComponent(`Neue Website-Anfrage von ${values.name}`)}&body=${encodeURIComponent(message)}`,
+    };
+  }
+
+  return null;
 }
 
 export function ContactForm({ className }: { className?: string } = {}) {
   const [values, setValues] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [whatsappUrl, setWhatsappUrl] = useState("");
+  const [contactUrl, setContactUrl] = useState("");
+  const [sentTransport, setSentTransport] = useState<Transport | null>(null);
+  const transportConfigured = isConfiguredValue(siteConfig.whatsappNumber) || isConfiguredValue(siteConfig.email);
 
   function validate(): Errors {
     const next: Errors = {};
     if (values.name.trim().length < 2) next.name = "Bitte geben Sie Ihren Namen an.";
     if (!EMAIL_PATTERN.test(values.email.trim())) next.email = "Bitte geben Sie eine gültige E-Mail-Adresse an.";
     if (values.message.trim().length < 10) next.message = "Bitte beschreiben Sie Ihr Anliegen etwas genauer.";
-    if (!values.privacy) next.privacy = "Bitte stimmen Sie der Datenschutzerklärung zu.";
     return next;
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setStatus("idle");
 
-    if (values.company.trim().length > 0) {
-      // Honeypot ausgelöst — stiller Abbruch, kein Hinweis an Bots.
-      return;
-    }
+    if (values.company.trim().length > 0) return;
 
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    setStatus("submitting");
-    const url = buildWhatsAppUrl(values);
+    const target = buildContactTarget(values);
+    if (!target) {
+      setStatus("unavailable");
+      return;
+    }
 
-    // Kurze bewusste Verzögerung, damit der Ladezustand sichtbar bleibt, bevor
-    // sich der neue Tab öffnet.
+    setStatus("submitting");
     window.setTimeout(() => {
-      // Öffnet WhatsApp in einem neuen Tab. Falls ein Popup-Blocker eingreift,
-      // übernimmt der „WhatsApp öffnen"-Button in der Erfolgsansicht unten.
-      window.open(url, "_blank", "noopener,noreferrer");
-      setWhatsappUrl(url);
+      window.open(target.url, "_blank", "noopener,noreferrer");
+      setContactUrl(target.url);
+      setSentTransport(target.transport);
       setStatus("sent");
       setValues(initialState);
     }, 350);
   }
 
   if (status === "sent") {
+    const isWhatsApp = sentTransport === "whatsapp";
     return (
-      <div className={cn("border border-stone bg-paper p-6", className)}>
-        <CheckCircle2 className="size-8 text-pigment" aria-hidden />
-        <p className="mt-4 font-body text-2xl text-ink">WhatsApp öffnet sich in einem neuen Tab.</p>
+      <div className={cn("border border-stone bg-paper p-6", className)} role="status">
+        {isWhatsApp ? <MessageCircle className="size-8 text-pigment" aria-hidden /> : <Mail className="size-8 text-pigment" aria-hidden />}
+        <p className="mt-4 font-body text-2xl text-ink">
+          {isWhatsApp ? "WhatsApp öffnet sich in einem neuen Tab." : "Ihr E-Mail-Programm wird geöffnet."}
+        </p>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
-          Ihre Angaben wurden als Nachricht vorausgefüllt. Bitte prüfen Sie den Text in WhatsApp und
-          senden Sie ihn dort ab — erst dann erreicht uns Ihre Anfrage. Hat sich kein Fenster geöffnet
-          (z. B. durch einen Popup-Blocker), nutzen Sie den Button unten.
+          Ihre Angaben wurden in eine Nachricht übernommen. Bitte prüfen Sie den Inhalt und senden Sie ihn im
+          geöffneten Programm selbst ab, erst dann werden die Angaben übertragen.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button href={whatsappUrl} target="_blank" rel="noreferrer" withArrow>
-            <MessageCircle className="size-4" aria-hidden /> WhatsApp öffnen
+          <Button href={contactUrl} target="_blank" rel="noreferrer" withArrow>
+            {isWhatsApp ? <MessageCircle className="size-4" aria-hidden /> : <Mail className="size-4" aria-hidden />}
+            {isWhatsApp ? "WhatsApp öffnen" : "E-Mail öffnen"}
           </Button>
           <Button href={siteConfig.phoneHref} variant="outline">
             <Phone className="size-4" aria-hidden /> {siteConfig.phone}
@@ -141,20 +139,30 @@ export function ContactForm({ className }: { className?: string } = {}) {
 
   return (
     <form noValidate onSubmit={handleSubmit} className={cn("h-full border border-stone bg-paper p-6", className)}>
+      {status === "unavailable" ? (
+        <div role="alert" className="mb-5 border border-brass-dark/40 bg-brass/10 p-4 text-sm leading-relaxed text-ink-soft">
+          Der Online-Versand ist noch nicht eingerichtet. Ihre Angaben bleiben in diesem Browser und wurden nicht
+          übertragen. Bitte nutzen Sie für eine direkte Anfrage die Telefonnummer {siteConfig.phone}.
+        </div>
+      ) : null}
+
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Name" error={errors.name}>
+        <Field id="name" label="Name" error={errors.name}>
           <input
+            id="name"
             type="text"
             autoComplete="name"
             value={values.name}
             onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
             aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "name-error" : undefined}
             className={inputClasses}
           />
         </Field>
 
-        <Field label="Telefon (optional)">
+        <Field id="phone" label="Telefon (optional)">
           <input
+            id="phone"
             type="tel"
             autoComplete="tel"
             value={values.phone}
@@ -163,19 +171,22 @@ export function ContactForm({ className }: { className?: string } = {}) {
           />
         </Field>
 
-        <Field label="E-Mail" error={errors.email}>
+        <Field id="email" label="E-Mail" error={errors.email}>
           <input
+            id="email"
             type="email"
             autoComplete="email"
             value={values.email}
             onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
             aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "email-error" : undefined}
             className={inputClasses}
           />
         </Field>
 
-        <Field label="Leistung">
+        <Field id="service" label="Leistung">
           <select
+            id="service"
             value={values.service}
             onChange={(e) => setValues((v) => ({ ...v, service: e.target.value }))}
             className={inputClasses}
@@ -189,17 +200,18 @@ export function ContactForm({ className }: { className?: string } = {}) {
           </select>
         </Field>
 
-        <Field label="Nachricht" error={errors.message} className="sm:col-span-2">
+        <Field id="message" label="Nachricht" error={errors.message} className="sm:col-span-2">
           <textarea
+            id="message"
             rows={3}
             value={values.message}
             onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
             aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "message-error" : undefined}
             className={inputClasses}
           />
         </Field>
 
-        {/* Honeypot — für echte Nutzer:innen unsichtbar und nicht fokussierbar */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="company">Firma</label>
           <input
@@ -212,25 +224,14 @@ export function ContactForm({ className }: { className?: string } = {}) {
           />
         </div>
 
-        <div className="sm:col-span-2">
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
-            <input
-              type="checkbox"
-              checked={values.privacy}
-              onChange={(e) => setValues((v) => ({ ...v, privacy: e.target.checked }))}
-              aria-invalid={Boolean(errors.privacy)}
-              className="mt-0.5 size-4 shrink-0 accent-[var(--color-pigment)]"
-            />
-            <span>
-              Ich habe die{" "}
-              <a href="/datenschutz/" className="underline underline-offset-4">
-                Datenschutzerklärung
-              </a>{" "}
-              gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage zu.
-            </span>
-          </label>
-          {errors.privacy ? <p className="mt-2 text-xs text-pigment">{errors.privacy}</p> : null}
-        </div>
+        <p className="sm:col-span-2 text-sm leading-relaxed text-ink-soft">
+          Ihre Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage vorbereitet. Informationen zur
+          Verarbeitung finden Sie in unserer{" "}
+          <a href="/datenschutz/" className="underline underline-offset-4 hover:text-pigment">
+            Datenschutzerklärung
+          </a>
+          .
+        </p>
       </div>
 
       <Button type="submit" disabled={status === "submitting"} withArrow className="mt-4 w-full sm:w-auto">
@@ -238,8 +239,10 @@ export function ContactForm({ className }: { className?: string } = {}) {
           <>
             <Loader2 className="size-4 animate-spin" aria-hidden /> Wird vorbereitet …
           </>
+        ) : transportConfigured ? (
+          "Anfrage senden"
         ) : (
-          "Anfrage per WhatsApp senden"
+          "Anfrage vorbereiten"
         )}
       </Button>
     </form>
@@ -250,11 +253,13 @@ const inputClasses =
   "w-full border border-stone bg-canvas px-4 py-3 text-sm text-ink outline-none transition-colors focus:border-pigment";
 
 function Field({
+  id,
   label,
   error,
   children,
   className,
 }: {
+  id: string;
   label: string;
   error?: string;
   children: React.ReactNode;
@@ -262,11 +267,15 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <label className="mb-2 block text-[0.8125rem] font-medium text-ink-soft">
+      <label htmlFor={id} className="mb-2 block text-[0.8125rem] font-medium text-ink-soft">
         {label}
-        {children}
       </label>
-      {error ? <p className="mt-2 text-xs text-pigment">{error}</p> : null}
+      {children}
+      {error ? (
+        <p id={`${id}-error`} className="mt-2 text-xs text-pigment">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }

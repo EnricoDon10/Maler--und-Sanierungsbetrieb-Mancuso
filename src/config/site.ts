@@ -1,8 +1,8 @@
 /**
  * Zentrale Firmenkonfiguration.
  *
- * WICHTIG: Alle mit {{PLATZHALTER}} markierten Werte sind erfunden/nicht
- * vorhanden und MÜSSEN vor dem Livegang durch echte Unternehmensdaten ersetzt
+ * WICHTIG: Leere Werte sind nicht verifiziert und MÜSSEN vor dem Livegang
+ * durch echte Unternehmensdaten ersetzt
  * werden. Es werden an keiner Stelle im Projekt Telefonnummern, Adressen,
  * Bewertungen, Meistertitel, Zertifizierungen, Mitarbeiterzahlen, Jahreszahlen
  * oder Referenzen erfunden und als real dargestellt.
@@ -13,7 +13,7 @@
 
 export const siteConfig = {
   // Produktions-Domain — vor Livegang setzen (wird für sitemap.xml/robots.txt/OG-Tags benötigt).
-  siteUrl: "{{PRODUKTIONS_DOMAIN}}",
+  siteUrl: "",
 
   // Reale, vom Betreiber im Chat bestätigte Angaben (07.08.2026).
   companyName: "Maler- und Sanierungsbetrieb Mancuso GmbH",
@@ -27,7 +27,13 @@ export const siteConfig = {
   whatsappNumber: "", // leer = kein WhatsApp-Kontaktweg im Header/Footer/Bottom-Bar
   whatsappHref: "",
 
-  email: "{{EMAIL}}",
+  email: "Info@malerbetrieb-mancuso.de",
+
+  // Verantwortlich für redaktionelle Inhalte / Website-Inhalt.
+  contentResponsible: {
+    name: "ME Digitale Max Dirr & Enrico Mancuso GbR",
+    url: "https://medigitale.de",
+  },
 
   address: {
     street: "Schmalhorststraße 46",
@@ -54,20 +60,24 @@ export const siteConfig = {
 
   // Rechtliche Pflichtangaben — vollständig Platzhalter, siehe LEGAL_NOTES.md
   legal: {
-    registrationCourt: "{{REGISTERGERICHT}}",
-    registrationNumber: "{{HANDWERKSKAMMER_NR}}",
-    vatId: "{{USt_IdNr}}",
-    responsiblePerson: "{{VERANTWORTLICHE_PERSON}}",
-    chamber: "{{HANDWERKSKAMMER}}",
+    registrationCourt: "",
+    registrationNumber: "",
+    vatId: "",
+    responsiblePerson: "",
+    chamber: "",
   },
 
   nav: [
-    { label: "Leistungen", href: "#leistungen" },
-    { label: "Referenzen", href: "#projekte" },
-    { label: "Über uns", href: "#ueber-uns" },
-    { label: "Ablauf", href: "#ablauf" },
-    { label: "Kontakt", href: "#kontakt" },
+    { label: "Leistungen", href: "/#leistungen" },
+    { label: "Referenzen", href: "/#projekte" },
+    { label: "Über uns", href: "/#ueber-uns" },
+    { label: "Ablauf", href: "/#ablauf" },
+    { label: "Kontakt", href: "/#kontakt" },
   ],
 } as const;
+
+export function isConfiguredValue(value: string | undefined | null): value is string {
+  return Boolean(value && value.trim());
+}
 
 export type SiteConfig = typeof siteConfig;

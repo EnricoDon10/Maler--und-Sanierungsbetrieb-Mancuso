@@ -1,6 +1,7 @@
 "use client";
 
 import { Menu } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
@@ -30,9 +31,9 @@ export function Header() {
         )}
       >
         <Container className="flex items-center justify-between">
-          <a href="#top" className="shrink-0" aria-label="Zur Startseite">
+          <Link href="/" className="shrink-0" aria-label="Zur Startseite">
             <Wordmark />
-          </a>
+          </Link>
 
           <nav aria-label="Hauptnavigation" className="hidden items-center gap-9 lg:flex">
             {siteConfig.nav.map((item) => (
@@ -50,7 +51,7 @@ export function Header() {
           </nav>
 
           <div className="hidden items-center gap-4 lg:flex">
-            <Button href="#kontakt" variant="primary" withArrow className="px-5 py-3 text-sm">
+            <Button href="/#kontakt" variant="primary" withArrow className="px-5 py-3 text-sm">
               Projekt anfragen
             </Button>
           </div>

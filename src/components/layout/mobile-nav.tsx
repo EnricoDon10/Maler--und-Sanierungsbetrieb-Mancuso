@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { siteConfig } from "@/config/site";
 import { useLockBodyScroll } from "@/hooks/use-lock-body-scroll";
@@ -66,7 +67,9 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="flex items-center justify-between px-5 py-5 sm:px-8">
-            <Wordmark light />
+            <Link href="/" onClick={onClose} aria-label="Zur Startseite">
+              <Wordmark light />
+            </Link>
             <button
               ref={closeButtonRef}
               type="button"
@@ -98,7 +101,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             <Button href={siteConfig.phoneHref} variant="outline-light">
               {siteConfig.phone}
             </Button>
-            <Button href="#kontakt" onClick={onClose} withArrow>
+            <Button href="/#kontakt" onClick={onClose} withArrow>
               Projekt anfragen
             </Button>
           </div>

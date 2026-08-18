@@ -8,7 +8,7 @@ export const processSteps: ProcessStep[] = [
   {
     index: 1,
     title: "Anfrage",
-    description: "Sie schildern Ihr Vorhaben über Formular, Telefon oder WhatsApp — mit ersten Eckdaten zum Objekt.",
+    description: "Sie schildern Ihr Vorhaben über Formular, Telefon oder WhatsApp, mit ersten Eckdaten zum Objekt.",
   },
   {
     index: 2,

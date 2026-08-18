@@ -18,6 +18,8 @@ export function buildLocalBusinessSchema() {
     description: siteConfig.claim,
   };
 
+  if (isRealValue(siteConfig.siteUrl)) schema.url = siteConfig.siteUrl;
+
   if (isRealValue(siteConfig.email)) schema.email = siteConfig.email;
 
   if (isRealValue(siteConfig.phone)) {

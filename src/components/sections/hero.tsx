@@ -46,7 +46,7 @@ export function Hero() {
 
             <p className="max-w-xl text-body-lg leading-relaxed text-white/72">
               Sie planen einen Anstrich, eine Sanierung oder einen Raum, der endlich stimmt? Wir
-              schauen gemeinsam hin — vor dem ersten Pinselstrich.
+              schauen gemeinsam hin, vor dem ersten Pinselstrich.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">

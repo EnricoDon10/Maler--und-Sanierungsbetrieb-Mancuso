@@ -24,6 +24,6 @@ export const demoReviews: Review[] = [
   {
     author: "Demo-Bewertung",
     rating: 5,
-    text: "Platzhaltertext: Noch kein realer Inhalt — Struktur und Design sind bereits vollständig.",
+    text: "Platzhaltertext: Noch kein realer Inhalt. Struktur und Design sind bereits vollständig.",
   },
 ];

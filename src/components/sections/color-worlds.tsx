@@ -36,8 +36,8 @@ export function ColorWorlds() {
           Farbe verändert <span className="italic">mehr</span> als Wände.
         </motion.h2>
         <p className="mt-5 max-w-xl text-body-lg leading-relaxed text-muted">
-          Wählen Sie ein Pigment. Im Beispielraum verändert sich nur die Wandfläche — Möbel, Licht
-          und Proportionen bleiben bewusst gleich.
+          Wählen Sie ein Pigment und entdecken Sie, wie unterschiedliche Töne Stimmung, Licht und Raumgefühl
+          verändern.
         </p>
 
         <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">

@@ -1,94 +1,75 @@
-# Rechtliche Prüfpunkte vor Livegang
+# Rechtliche und betriebliche Prüfpunkte vor Livegang
 
-**Dies ist keine Rechtsberatung.** Diese Liste fasst zusammen, welche
-Platzhalter und Annahmen im Code vor der Veröffentlichung durch den
-Betreiber (ggf. mit steuerlicher/rechtlicher Beratung) geprüft und ersetzt
-werden müssen.
+**Dies ist keine Rechtsberatung.** Die Website enthält keine erfundenen
+Register-, Steuer-, Kammer- oder Verantwortlichkeitsangaben. Die offenen
+Punkte sind zusätzlich in [`docs/MISSING_INFORMATION.md`](docs/MISSING_INFORMATION.md)
+gebündelt.
 
-## 1. Firmenkonfiguration (`src/config/site.ts`)
+## 1. Zentrale Konfiguration
 
-Bereits mit realen, vom Betreiber bestätigten Daten befüllt: `companyName`,
-`phone`/`phoneHref`, `address` (Straße, PLZ, Ort), `serviceArea`.
+In [`src/config/site.ts`](src/config/site.ts) sind derzeit nur die im Projekt
+bestätigten Firmen-, Telefon- und Adressdaten befüllt. Vor Veröffentlichung
+prüfen und ergänzen:
 
-Noch offene `{{PLATZHALTER}}`-Werte ersetzen:
+- [ ] Produktionsdomain `siteUrl`
+- [ ] vertretungsberechtigte Person und redaktionell Verantwortliche:r
+- [ ] Handwerkskammer/Handwerksrolle, falls einschlägig
+- [ ] Registergericht und Registernummer
+- [ ] USt-IdNr., falls vorhanden
+- [ ] echte Geschäfts-WhatsApp-Nummer nur nach ausdrücklicher Verifizierung
+- [ ] reale Referenzen, Bewertungen und Bildrechte
 
-- [ ] `siteUrl` — Produktionsdomain (wird für `sitemap.xml`, `robots.txt` und
-      Open-Graph-Tags verwendet)
-- [ ] `email`
-- [ ] `legal.registrationCourt`, `legal.registrationNumber`,
-      `legal.vatId`, `legal.responsiblePerson`, `legal.chamber`
-- [ ] `experienceYears`, `completedProjects`, `googleRating`,
-      `googleReviewCount`, `googleReviewUrl` — nur befüllen, wenn real belegt
+## 2. Impressum und Datenschutz
 
-## 2. WhatsApp-Nummer im Kontaktformular — WICHTIG
+Das Impressum verwendet die aktuelle Bezeichnung „Angaben gemäß § 5 DDG“
+und zeigt offene Betreiberangaben sichtbar als offen. Die Pflichtangaben, die
+Verbraucherstreitbeilegung und die verantwortliche Person müssen vor dem
+Livegang mit den echten Unternehmensunterlagen geprüft werden. Die frühere
+EU-ODR-Verlinkung wurde nicht übernommen, weil die Plattform zum 20.07.2025
+eingestellt wurde.
 
-`src/components/sections/contact-form.tsx` öffnet beim Absenden WhatsApp mit
-einer vorausgefüllten Nachricht an die Nummer `4915168488353`. Diese Nummer
-wurde vom Betreiber im Chat **ausdrücklich als Testnummer** genannt.
+Die Datenschutzerklärung bildet den aktuell gefundenen technischen Stand ab:
+statisches IONOS-Hosting, lokale Manrope-Schrift und lokale Assets, keine
+Analyse-/Marketing-SDKs und eine optionale Google-Maps-Einbindung. Hosting-,
+AVV-, Logaufbewahrungs- und Drittlanddetails müssen mit dem konkret gebuchten
+IONOS-Produkt und dem Betreibervertrag abgeglichen werden.
 
-- [ ] Vor Livegang zwingend durch die echte Geschäfts-WhatsApp-Nummer ersetzen
-      (Konstante `WHATSAPP_NUMBER` in der Datei).
-- [ ] Prüfen, ob die genutzte WhatsApp-Nummer den WhatsApp-Business-Nutzungs­
-      bedingungen entsprechend eingerichtet ist.
-- [ ] Datenschutzerklärung (Abschnitt „Kontaktformular & WhatsApp") nach
-      einer Nummernänderung auf Aktualität prüfen.
+## 3. Consent und externe Dienste
 
-## 3. Google Maps im Kontaktbereich
+Google Maps wird nicht initial geladen. Erst die Einwilligung „Externe Medien“
+setzt das iframe ein; die Auswahl kann über `Cookie-Einstellungen` im Footer
+geändert werden. Keine nicht notwendigen Cookies, Analyse- oder Marketing-
+Dienste wurden im Projekt gefunden.
 
-Der Kontaktbereich bindet auf ausdrücklichen Wunsch des Betreibers einen
-Google-Maps-Kartenausschnitt direkt ein (`src/components/sections/contact.tsx`
-→ `MapEmbed`), ohne vorgeschaltete Klick-zum-Laden-Bestätigung. Dabei wird
-beim Aufruf der Seite die IP-Adresse an Google übertragen.
+- [ ] vor Veröffentlichung die Datenschutzbewertung der Google-Maps-
+      Einbindung und den konkreten Anbieterstand prüfen
+- [ ] bei jedem neuen externen Dienst dessen Zweck, Anbieter, Speicherort,
+      Rechtsgrundlage und Widerruf in Consent und Datenschutz ergänzen
 
-- [ ] Prüfen, ob eine direkte Einbindung ohne Consent-Mechanismus für die
-      Zielgruppe/Rechtslage akzeptiert wird, oder ob stattdessen eine
-      Zwei-Klick-Lösung (Karte erst nach Nutzerinteraktion laden) gewünscht
-      ist — technisch mit vertretbarem Aufwand nachrüstbar.
-- [ ] Adresse/Firmenname im Karten-Query (`MapEmbed`) auf Aktualität prüfen.
+## 4. Formular
 
-## 4. Impressum (`src/app/impressum/page.tsx`)
+Der Export enthält keinen Server, keine Datenbank und keinen E-Mail-Endpunkt.
+Das Formular nutzt die verifizierte geschäftliche E-Mail-Adresse
+`Info@malerbetrieb-mancuso.de` als `mailto:`-Transport. Die Nutzer:innen
+senden die vorbereitete Nachricht selbst ab; es wird kein Erfolg behauptet,
+bevor das externe Programm sie nicht tatsächlich übernommen hat. Vor dem
+Livegang sollte der Betreiber den Mail-Client-Workflow auf den Zielgeräten
+noch einmal prüfen.
 
-- [ ] Vollständigkeit gemäß § 5 TMG prüfen (bei GmbH: Geschäftsführung,
-      Handelsregister, ggf. Stammkapitalangaben)
-- [ ] Handwerksrechtliche Angaben (Handwerkskammer, Rolle-Nr.) mit der
-      tatsächlichen Eintragung abgleichen
-- [ ] Abschnitt zur EU-Streitschlichtung/Verbraucherschlichtung final
-      formulieren (aktuell als Platzhalter-Formulierung markiert)
-- [ ] `robots: noindex` in der Metadata entfernen, sobald der Inhalt final ist
+## 5. Bildmaterial und Inhalte
 
-## 5. Datenschutzerklärung (`src/app/datenschutz/page.tsx`)
+- [ ] Symbolbilder/Platzhalter vor Livegang durch eigene, lizenzierte oder
+      ausdrücklich freigegebene Bilder ersetzen oder als Platzhalter belassen
+- [ ] bei erkennbaren Personen Einwilligung und Ablage der Nachweise sichern
+- [ ] Demo-Bewertungen und der markierte Über-uns-Platzhalter erst nach
+      Freigabe mit echten Inhalten ersetzen
 
-- [ ] Abschnitt „Google Maps" bei Änderungen an der Einbindung aktuell halten
-- [ ] Abschnitt „Kontaktformular & WhatsApp" bei Nummernänderung prüfen
-- [ ] Abschnitt „Hosting" mit dem tatsächlichen IONOS-Produkt/Standort
-      abgleichen
-- [ ] `robots: noindex` entfernen, sobald final
+## 6. Deployment und Sicherheit
 
-## 6. Bildmaterial
-
-- [ ] Alle `ArtisticPlaceholder`-Flächen (Hero, Leistungen, Über uns,
-      Vorher/Nachher) sind Platzhalter, keine Fotografie. Vor Livegang durch
-      echte, lizenzierte Fotos ersetzen oder bewusst als Gestaltungselement
-      beibehalten.
-- [ ] Bei künftigem Einsatz von Stockfotografie: Lizenzbedingungen und
-      Bildnachweise dokumentieren.
-- [ ] Bei Fotos mit erkennbaren Personen: Einwilligungen (Recht am eigenen
-      Bild) einholen.
-
-## 7. Bewertungen & Über uns
-
-- [ ] Alle Bewertungen im Abschnitt „Bewertungen" sind Demo-Inhalte — erst
-      nach Freigabe echter Google-Bewertungen (inkl. Verlinkung) ersetzen.
-- [ ] „Über uns"-Text ist ein Platzhaltertext — vor Livegang durch einen
-      authentischen, freigegebenen Text ersetzen.
-
-## 8. Barrierefreiheit
-
-- [ ] Sofern gesetzlich relevant (z. B. BFSG je nach Geschäftsmodell/Größe),
-      prüfen, ob eine Barrierefreiheitserklärung erforderlich ist.
-
-## 9. Allgemein
-
-- [ ] Domain/Impressum-Adresse müssen übereinstimmen (kein Etikettenschwindel).
-- [ ] Keine externen Tracking-/Analyse-Skripte ohne aktualisierte
-      Datenschutzerklärung und ggf. Consent-Mechanismus einbinden.
+- [ ] Produktionsdomain und Zielverzeichnis mit IONOS verifizieren; nichts
+      aus Platzhaltern erraten
+- [ ] AVV und Verzeichnis der Verarbeitungstätigkeiten betrieblich prüfen
+- [ ] `public/.htaccess` nach dem Upload auf Apache/IONOS testen; besonders
+      CSP und die Google-Maps-Freigabe müssen funktional zusammenpassen
+- [ ] HTTPS, Redirects, Statuscodes, direkte `/impressum/`- und
+      `/datenschutz/`-Aufrufe, mobile Darstellung und Browserkonsole prüfen

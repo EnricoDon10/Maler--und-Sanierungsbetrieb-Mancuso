@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
+import { seedNecessaryConsent } from "./helpers/consent";
 
 test.describe("Navigation", () => {
+  test.beforeEach(async ({ page }) => {
+    await seedNecessaryConsent(page);
+  });
+
   test("Homepage lädt mit Hero-Headline", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Ihr Haus in besten Händen");

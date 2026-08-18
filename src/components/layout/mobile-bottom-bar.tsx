@@ -1,4 +1,5 @@
 import { Phone, Send } from "lucide-react";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 /**
@@ -19,13 +20,13 @@ export function MobileBottomBar() {
         <Phone className="size-4" aria-hidden />
         Anrufen
       </a>
-      <a
-        href="#kontakt"
+      <Link
+        href="/#kontakt"
         className="flex flex-1 items-center justify-center gap-2 bg-pigment py-4 text-sm font-semibold text-paper"
       >
         <Send className="size-4" aria-hidden />
         Projekt anfragen
-      </a>
+      </Link>
     </div>
   );
 }

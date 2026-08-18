@@ -26,6 +26,10 @@ Erst wenn alle vier Befehle fehlerfrei durchlaufen, weitermachen.
 Set-Location 'C:\Users\enric\dev\GitHub\Malerbetrieb Mancuso\out'
 ```
 
+Der geprüfte Übergabestand wird zusätzlich unter `export/out/` abgelegt.
+Für den Upload ist ausschließlich dieser statische Inhalt vorgesehen; kein
+Node-Server, keine Datenbank und kein `.env`-File werden benötigt.
+
 Vor dem Upload prüfen, dass `out` existiert und `index.html` den aktuellen
 Build enthält (Zeitstempel kontrollieren).
 
@@ -111,6 +115,9 @@ Website in einem privaten Browserfenster öffnen (oder `Strg + F5`) und prüfen:
 - Mobile Navigation öffnet/schließt korrekt, Escape funktioniert.
 - Header-CTA, Hero-CTA und Kontaktformular sind erreichbar.
 - Telefonlink (`tel:`) funktioniert, sobald echte Nummer in `site.ts` gesetzt ist.
+- Google Maps bleibt ohne Consent blockiert und wird erst nach „Externe Medien"
+  geladen; `Cookie-Einstellungen` im Footer bleibt erreichbar.
+- Das Kontaktformular behauptet ohne konfigurierten Transport keinen Versand.
 - `/impressum/` und `/datenschutz/` laden direkt per URL (kein 404 durch
   Static Export) und auch nach Browser-Refresh.
 - Keine fehlenden `_next`-Assets, keine Console-Errors.

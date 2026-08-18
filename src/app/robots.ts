@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "@/config/site";
+import { isConfiguredValue, siteConfig } from "@/config/site";
 
 export const dynamic = "force-static";
 
-const fallbackUrl = "https://example.com";
-const siteUrl = siteConfig.siteUrl.startsWith("{{") ? fallbackUrl : siteConfig.siteUrl;
+const siteUrl = isConfiguredValue(siteConfig.siteUrl) ? siteConfig.siteUrl.replace(/\/$/, "") : null;
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -12,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${siteUrl}/sitemap.xml`,
+    ...(siteUrl ? { sitemap: `${siteUrl}/sitemap.xml` } : {}),
   };
 }
