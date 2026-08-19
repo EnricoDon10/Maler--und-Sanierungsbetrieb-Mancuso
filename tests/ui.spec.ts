@@ -28,6 +28,27 @@ test.describe("UI-Elemente", () => {
     await expect(page.locator("#faq")).toHaveCount(0);
   });
 
+  test("Kunden- und Partnerband zeigt Malzers und Brillux", async ({ page }) => {
+    await page.goto("/");
+    const band = page.getByRole("region", { name: "Kunden & Partner" });
+    await expect(band).toBeVisible();
+    await expect(band.getByRole("heading", { name: "Kunden & Partner" })).toHaveText("Kunden & Partner");
+    await expect(band.getByRole("link")).toHaveCount(2);
+    await expect(band.locator("canvas")).toHaveCount(0);
+    await expect(band.getByAltText("MALZERS Backstube Logo")).toBeVisible();
+    await expect(band.getByAltText("Brillux Logo")).toBeVisible();
+    await expect(band.getByRole("link", { name: "MALZERS Backstube, Kunde" })).toBeVisible();
+    await expect(band.getByRole("link", { name: "MALZERS Backstube, Kunde" })).toHaveAttribute("href", "https://malzers.de/");
+    await expect(band.getByRole("link", { name: "Brillux, Partner" })).toBeVisible();
+    await expect(band.getByRole("link", { name: "Brillux, Partner" })).toHaveAttribute("href", "https://www.brillux.de/");
+
+    const colorWorldsTop = await page.locator("#farbwelten").evaluate((section) => section.getBoundingClientRect().top);
+    const bandTop = await band.evaluate((section) => section.getBoundingClientRect().top);
+    const referencesTop = await page.locator("#projekte").evaluate((section) => section.getBoundingClientRect().top);
+    expect(referencesTop).toBeLessThan(bandTop);
+    expect(bandTop).toBeLessThan(colorWorldsTop);
+  });
+
   test("Vorher/Nachher-Regler ist per Tastatur bedienbar", async ({ page }) => {
     await page.goto("/");
     const slider = page.getByRole("slider", { name: "Vorher/Nachher-Vergleich" });

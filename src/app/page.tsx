@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero";
+import { PartnerBand } from "@/components/sections/partner-band";
 import { Services } from "@/components/sections/services";
 import { BeforeAfter } from "@/components/sections/before-after";
 import { ColorWorlds } from "@/components/sections/color-worlds";
@@ -21,6 +22,7 @@ export default function HomePage() {
       <Hero />
       <Services />
       <BeforeAfter />
+      <PartnerBand />
       <ColorWorlds />
       <WhyUs />
       <ProcessStory />
