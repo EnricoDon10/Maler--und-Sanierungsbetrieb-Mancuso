@@ -149,3 +149,124 @@
     min-height: calc(100svh - 5.25rem);
   }
 }
+
+/* Ruhiges Kunden- und Partnerband nach dem bewährten Kraus-Muster.
+   Die Logos bleiben native SVGs und werden nicht über Canvas gerastert. */
+.partner-band {
+  padding: clamp(3.75rem, 7vw, 6.5rem) 0;
+  border-top: 1px solid var(--color-stone);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.partner-band-heading {
+  display: flex;
+  justify-content: center;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+}
+
+.partner-band-heading h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3vw, 2.65rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.partner-marquee-window {
+  overflow: hidden;
+  border-top: 1px solid rgb(31 77 58 / 24%);
+  border-bottom: 1px solid rgb(31 77 58 / 24%);
+  background: rgb(236 236 230 / 56%);
+}
+
+.partner-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: partner-marquee-scroll 48s linear infinite;
+}
+
+.partner-marquee-track:hover,
+.partner-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+.partner-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(3rem, 7vw, 7.5rem);
+  padding: clamp(1.5rem, 2.5vw, 2.1rem) clamp(3rem, 6vw, 6.5rem);
+}
+
+.partner-logo {
+  display: grid;
+  height: clamp(4.25rem, 6vw, 5.25rem);
+  flex: 0 0 auto;
+  place-items: center;
+  transition: opacity 250ms var(--ease-micro), transform 250ms var(--ease-micro);
+}
+
+.partner-logo--malzers {
+  width: clamp(13rem, 19vw, 18rem);
+}
+
+.partner-logo--brillux {
+  width: clamp(10.5rem, 15vw, 13.5rem);
+}
+
+.partner-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.partner-logo:hover,
+.partner-logo:focus-visible {
+  opacity: 0.86;
+  transform: scale(1.025);
+}
+
+@keyframes partner-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 680px) {
+  .partner-band-heading h2 {
+    font-size: clamp(1.55rem, 7vw, 2.25rem);
+  }
+
+  .partner-marquee-group {
+    gap: 3rem;
+    padding-inline: 3rem;
+  }
+
+  .partner-logo--malzers {
+    width: 13rem;
+  }
+
+  .partner-logo--brillux {
+    width: 10.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .partner-logo {
+    transition: none;
+  }
+}
